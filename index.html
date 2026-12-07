@@ -3,44 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chaos Party — Alpha</title>
+  <meta name="description" content="Chaos Party Racing: corrida 3D arcade com caos. Alpha · só Android. Em breve.">
+  <title>CHAOS PARTY — Alpha · só Android</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="assets/icon.png">
 </head>
 <body>
-  <main class="wrap">
-    <img class="icon" src="assets/icon.png" alt="Chaos Party" width="96" height="96">
-    <h1>CHAOS PARTY</h1>
-    <p class="tagline">Corrida 3D arcade com caos. <strong>Alpha · só Android.</strong></p>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-    <button class="cta coming-soon" type="button" disabled>Em breve</button>
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="Chaos Party — início">
+      <img class="brand-icon" src="assets/icon.png" alt="" width="44" height="44">
+      <span>CHAOS PARTY</span>
+    </a>
+    <nav class="site-nav" aria-label="Seções">
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#como-instalar">Como instalar</a>
+      <a href="#relatar-erros">Relatar erros</a>
+      <a href="#creditos">Créditos</a>
+    </nav>
+  </header>
 
-    <section class="note">
-      <h2>Como instalar</h2>
-      <ol>
-        <li>Baixe o <code>.apk</code> no celular Android.</li>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Chaos Party Racing</p>
+        <p class="badge">Alpha · só Android</p>
+        <h1 id="hero-title">CHAOS PARTY</h1>
+        <p class="tagline">Nenhuma corrida sai como planejado.</p>
+        <p class="lead">Corrida 3D arcade com caos, drift e pista acelerada. A alpha ainda está chegando; nada de download falso.</p>
+        <button class="cta" type="button" disabled>Em breve</button>
+        <p class="cta-note">Disponível em breve · Só Android · sem link público</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="speed-line speed-line-a"></span>
+        <span class="speed-line speed-line-b"></span>
+        <span class="speed-line speed-line-c"></span>
+        <div class="art-stack">
+          <img class="icon" src="assets/icon.png" alt="" width="160" height="160">
+          <span class="art-label">10 karts · 3 voltas · Drift</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="checkered checkered-wide" aria-hidden="true"></div>
+
+    <section id="diferenciais" class="section" aria-labelledby="diferenciais-title">
+      <p class="section-kicker">Diferenciais</p>
+      <h2 id="diferenciais-title" class="section-title">Caos com regras claras.</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-tag">10 karts</span>
+          <h3>10 karts</h3>
+          <p>Escolhas variadas para mudar ritmo, peso e traçado sem sair da arcade.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">3 voltas</span>
+          <h3>3 voltas</h3>
+          <p>Corridas curtas, rápidas e fáceis de repetir quando a pista cobra vingança.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">caos</span>
+          <h3>caos</h3>
+          <p>Eventos inesperados no traçado para que nenhuma corrida saia como planejado.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">pista</span>
+          <h3>pista</h3>
+          <p>Pista própria, leitura clara e desafios feitos para mobile.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">Drift</span>
+          <h3>Drift</h3>
+          <p>Derrapagem controlada para cortar curvas, recuperar tempo e assumir risco.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">mobile</span>
+          <h3>mobile</h3>
+          <p>Foco em Android e controles pensados para tela sensível ao toque.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="section panel download-panel" aria-labelledby="download-title">
+      <p class="section-kicker">Download</p>
+      <h2 id="download-title" class="section-title">Disponível em breve.</h2>
+      <p>A distribuição ainda não foi liberada. Não há link público de instalação. Só Android quando abrir a alpha.</p>
+      <button class="cta" type="button" disabled>Em breve</button>
+    </section>
+
+    <section id="como-instalar" class="section panel" aria-labelledby="como-instalar-title">
+      <p class="section-kicker">Como instalar</p>
+      <h2 id="como-instalar-title" class="section-title">Quando a alpha estiver disponível.</h2>
+      <ol class="steps">
+        <li><strong>Só para Android.</strong> Não instale sem confiar na origem.</li>
         <li>Permita instalar apps de <strong>fontes desconhecidas</strong>: em <code>Configurações → Apps → Acesso especial → Instalar apps desconhecidos</code>, habilite para o navegador ou app usado no download (o nome da tela varia por aparelho).</li>
         <li>Abra o arquivo baixado e instale. O Android avisa que não veio da Play Store — isso é normal para esta alpha.</li>
-        <li><strong>Só para Android.</strong> Não instale sem confiar na origem.</li>
+        <li>Ainda não há pacote público. Enquanto o botão <strong>Em breve</strong> estiver desativado, não há instalação para baixar.</li>
       </ol>
     </section>
 
-    <section class="note">
-      <h2>Relatar erros</h2>
+    <section id="relatar-erros" class="section panel" aria-labelledby="relatar-erros-title">
+      <p class="section-kicker">Relatar erros</p>
+      <h2 id="relatar-erros-title" class="section-title">Ajuda técnica sem ruído.</h2>
       <p>Mande e-mail para <a href="mailto:juanperuzzo.dev@gmail.com">juanperuzzo.dev@gmail.com</a> com modelo do aparelho, Android e o que aconteceu. Se puder, inclua um print e se viu <code>FPS</code> baixo no canto.</p>
     </section>
 
-    <section class="note">
-      <h2>Créditos</h2>
-      <ul>
+    <section class="section" aria-labelledby="faq-title">
+      <p class="section-kicker">FAQ</p>
+      <h2 id="faq-title" class="section-title">Perguntas rápidas.</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>É iOS?</summary>
+          <p>Não. A alpha é só Android.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Já dá para baixar?</summary>
+          <p>Não. O botão <strong>Em breve</strong> está desativado e não há link público.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Preciso permitir fontes desconhecidas?</summary>
+          <p>Só quando uma alpha real for distribuída fora da Play Store. Veja <a href="#como-instalar">Como instalar</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como ajudo sem ficar no chat?</summary>
+          <p>Depois da alpha, relate erros por e-mail com print, modelo, Android e <code>FPS</code> se estiver baixo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="creditos" class="section panel" aria-labelledby="creditos-title">
+      <p class="section-kicker">Créditos</p>
+      <h2 id="creditos-title" class="section-title">Quem constrói o caos.</h2>
+      <ul class="credits-list">
         <li>Modelos 3D: <strong>Kenney</strong> (kenney.nl), licença <strong>CC0</strong> (Car Kit + Nature Kit).</li>
         <li>Motor: <strong>Godot Engine</strong> (godotengine.org), licença <strong>MIT</strong>; aviso de copyright/licença preservado e visível no jogo (tela Créditos → Licenças).</li>
         <li>Música: <strong>Happy Adventure (Loop)</strong>, TinyWorlds, <strong>CC0</strong>.</li>
         <li>Jogo: Criado por Juan Peruzzo.</li>
       </ul>
     </section>
-
-    <footer>Chaos Party · Alpha</footer>
   </main>
+
+  <footer class="site-footer">
+    <span>Chaos Party · Alpha · só Android</span>
+    <span>LP estática para GitHub Pages · sem analytics · sem scripts de terceiros · sem link público</span>
+  </footer>
 </body>
 </html>
