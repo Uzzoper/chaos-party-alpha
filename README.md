@@ -21,5 +21,8 @@ Sem Release. Sem link público de download. Botão `Em breve` desativado. Só An
 ## Créditos
 Kenney (kenney.nl) CC0; Godot Engine (godotengine.org) MIT; música Happy Adventure (Loop) TinyWorlds CC0; Juan Peruzzo.
 
+## Termos & Condições
+Todo o conteúdo dos Termos & Condições está inline em `index.html` → `#termos`, com `Termos & Condições — Chaos Party Alpha`, `Última atualização: 6 de dezembro de 2026`, linguagem clara e `Não é aconselhamento jurídico`. Não há arquivo separado. `Ao baixar você concorda`; `Ao baixar e instalar o Chaos Party, você declara que leu e concorda com os Termos & Condições.`; `Em breve`; sem Release. `style.css` estiliza os termos, mantém `focus-visible` e `prefers-reduced-motion`. `script.js` sem analytics. Não há push. Contato: juanperuzzo.dev@gmail.com.
+
 ## Relatar erros
 juanperuzzo.dev@gmail.com

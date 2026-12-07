@@ -651,6 +651,136 @@ h1::after {
   }
 }
 
+/* Termos & Condições inline */
+.terms-panel {
+  scroll-margin-top: 1.5rem;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.terms-panel .section-title {
+  max-width: 24ch;
+}
+
+.terms-title {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.terms-updated,
+.terms-intro,
+.terms-agreement,
+.terms-meta {
+  max-width: 78ch;
+}
+
+.terms-updated {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.terms-intro {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.terms-agreement {
+  margin: 1rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: rgba(255, 171, 56, 0.1);
+}
+
+.download-panel .terms-agreement {
+  max-width: 62ch;
+  margin: 1.25rem auto 0;
+  color: var(--muted);
+}
+
+.terms-blocks {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.terms-block {
+  padding: 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(17, 22, 29, 0.32);
+}
+
+.terms-block h3 {
+  margin: 0 0 0.75rem;
+  color: var(--paper);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.terms-block p,
+.terms-block ul {
+  max-width: 78ch;
+  color: var(--muted);
+}
+
+.terms-block p {
+  margin: 0.75rem 0 0;
+}
+
+.terms-block p:first-of-type {
+  margin-top: 0;
+}
+
+.terms-block ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.35rem;
+  line-height: 1.55;
+}
+
+.terms-block li::marker {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.terms-block strong {
+  color: var(--paper);
+}
+
+.terms-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.terms-panel a {
+  color: var(--accent);
+}
+
+.terms-panel a:focus-visible,
+.terms-agreement a:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 560px) {
+  .terms-panel {
+    padding: 1rem;
+  }
+
+  .terms-block {
+    padding: 0.9rem;
+  }
+
+  .terms-block ul {
+    padding-left: 1.1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
