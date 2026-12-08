@@ -799,3 +799,10 @@ h1::after {
     transition-duration: 0.001ms !important;
   }
 }
+
+.download-meta {
+  margin: 6px 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
