@@ -832,3 +832,12 @@ h1::after {
   font-size: 13px;
   color: var(--muted);
 }
+
+.gameplay-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
