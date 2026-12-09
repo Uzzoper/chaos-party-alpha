@@ -1,28 +1,49 @@
 # Chaos Party — página pública
 
-LP estática para GitHub Pages. Sem framework, sem analytics, sem scripts de terceiros. `script.js` é opcional, local e sem tracking.
+Landing page estática do **Chaos Party** (alpha Android) no GitHub Pages, com os
+downloads servidos pelas Releases do GitHub.
 
-## Design
+- Site: https://uzzoper.github.io/chaos-party-alpha/
+- Download: https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk
+- Releases: https://github.com/Uzzoper/chaos-party-alpha/releases
 
-Visual de jogo arcade: paleta `#11161d`, `#ffab38`, `#f7f5e8`, `#171f29`, `#ff5252`, `#59aaf2`; speed lines/grid; `checkered`; `skew`; `border`; `hard shadow`; `focus-visible`; responsive `mobile`; `prefers-reduced-motion`. Reusa apenas `assets/icon.png`; não há novo asset.
+## O que tem aqui
+
+- `index.html`, `style.css` e `script.js` (local, sem analytics e sem scripts de terceiros).
+- `assets/`: ícone, screenshots e vídeo de gameplay.
+- **Nada do código do jogo**: o projeto Godot fica no repositório privado do jogo.
 
 ## Local
 
-Abra `index.html` no navegador ou sirva a pasta estaticamente. Sem `npm`, sem build.
+Abra `index.html` no navegador ou sirva a pasta estaticamente:
+
+```bash
+python3 -m http.server 8123
+```
 
 ## Publicar Pages
 
-Aponte GitHub Pages para `main` + `/root`. Este redesign não cria Release, não publica nada e não faz push.
+`Settings → Pages → Deploy from a branch`: branch `main`, pasta `/ (root)`.
 
-## Sem Release
+## Nova versão (Release)
 
-Sem Release. Sem link público de download. Botão `Em breve` desativado. Só Android.
+1. No repositório do jogo: suba `version/code` e `version/name` e exporte o APK de release.
+2. Publique a Release com o asset **sempre com o mesmo nome** `chaos-party.apk`:
+
+```bash
+gh release create vX.Y-alpha build/chaos-party.apk \
+  --repo Uzzoper/chaos-party-alpha --title "Alpha X.Y" --notes "..."
+```
+
+3. O link `releases/latest/download/chaos-party.apk` e a LP (que mostra versão e
+   tamanho via API do GitHub) se atualizam sozinhos.
 
 ## Créditos
-Kenney (kenney.nl) CC0; Godot Engine (godotengine.org) MIT; música Happy Adventure (Loop) TinyWorlds CC0; Juan Peruzzo.
 
-## Termos & Condições
-Todo o conteúdo dos Termos & Condições está inline em `index.html` → `#termos`, com `Termos & Condições — Chaos Party Alpha`, `Última atualização: 6 de dezembro de 2026`, linguagem clara e `Não é aconselhamento jurídico`. Não há arquivo separado. `Ao baixar você concorda`; `Ao baixar e instalar o Chaos Party, você declara que leu e concorda com os Termos & Condições.`; `Em breve`; sem Release. `style.css` estiliza os termos, mantém `focus-visible` e `prefers-reduced-motion`. `script.js` sem analytics. Não há push. Contato: juanperuzzo.dev@gmail.com.
+Kenney (kenney.nl), CC0 · Godot Engine (godotengine.org), MIT ·
+Happy Adventure (Loop), TinyWorlds, CC0 · Juan Peruzzo.
 
-## Relatar erros
-juanperuzzo.dev@gmail.com
+## Termos e contato
+
+Os Termos & Condições estão inline em `index.html → #termos` (texto informativo,
+não é aconselhamento jurídico). Contato: juanperuzzo.dev@gmail.com.
