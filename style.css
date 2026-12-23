@@ -315,6 +315,20 @@ h1::after {
   font-size: 0.95rem;
 }
 
+/* CTA secundário: contorno, para a ação alternativa (jogar no navegador). */
+.cta.cta-secondary {
+  margin-top: 0.9rem;
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+  box-shadow: none;
+}
+
+.cta.cta-secondary:not(:disabled):hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
 .hero-art {
   position: relative;
   display: grid;
