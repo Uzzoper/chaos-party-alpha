@@ -1,9 +1,10 @@
 # Chaos Party — página pública
 
-Landing page estática do **Chaos Party** (alpha Android) no GitHub Pages, com os
+Landing page estática do **Chaos Party** (alpha Android) no Vercel, com os
 downloads servidos pelas Releases do GitHub.
 
-- Site: https://uzzoper.github.io/chaos-party-alpha/
+- Site: https://chaospartyalpha.vercel.app/
+- Jogar no navegador: https://chaospartyalpha.vercel.app/play/
 - Download: https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk
 - Releases: https://github.com/Uzzoper/chaos-party-alpha/releases
 
@@ -21,9 +22,10 @@ Abra `index.html` no navegador ou sirva a pasta estaticamente:
 python3 -m http.server 8123
 ```
 
-## Publicar Pages
+## Publicar
 
-`Settings → Pages → Deploy from a branch`: branch `main`, pasta `/ (root)`.
+Deploy automático no Vercel a cada push na branch `main` (o GitHub Pages foi
+desativado; Vercel é o host canônico). O build web do jogo vai em `play/`.
 
 ## Nova versão (Release)
 
