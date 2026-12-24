@@ -32,12 +32,8 @@ desativado; Vercel é o host canônico). O build web do jogo vai em `play/`.
 ## Nova versão (Release)
 
 1. No repositório do jogo: suba `version/code` e `version/name` e exporte o APK de release.
-2. Publique a Release com o asset **sempre com o mesmo nome** `chaos-party.apk`:
-
-```bash
-gh release create vX.Y-alpha build/chaos-party.apk \
-  --repo Uzzoper/chaos-party-alpha --title "Alpha X.Y" --notes "..."
-```
+2. Publique a Release com o asset **sempre com o mesmo nome** `chaos-party.apk`
+   (o comando `gh release create` está no AGENTS.md do repositório do jogo).
 
 3. O link `releases/latest/download/chaos-party.apk` e a LP (que mostra versão e
    tamanho via API do GitHub) se atualizam sozinhos.
