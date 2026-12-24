@@ -16,28 +16,6 @@ downloads servidos pelas Releases do GitHub.
   celular — no celular funciona inclinando o celular ou com botões na tela.
 - **Nada do código do jogo**: o projeto Godot fica no repositório privado do jogo.
 
-## Local
-
-Abra `index.html` no navegador ou sirva a pasta estaticamente:
-
-```bash
-python3 -m http.server 8123
-```
-
-## Publicar
-
-Deploy automático no Vercel a cada push na branch `main` (o GitHub Pages foi
-desativado; Vercel é o host canônico). O build web do jogo vai em `play/`.
-
-## Nova versão (Release)
-
-1. No repositório do jogo: suba `version/code` e `version/name` e exporte o APK de release.
-2. Publique a Release com o asset **sempre com o mesmo nome** `chaos-party.apk`
-   (o comando `gh release create` está no AGENTS.md do repositório do jogo).
-
-3. O link `releases/latest/download/chaos-party.apk` e a LP (que mostra versão e
-   tamanho via API do GitHub) se atualizam sozinhos.
-
 ## Créditos
 
 Kenney (kenney.nl), CC0 · Godot Engine (godotengine.org), MIT ·
