@@ -4,7 +4,7 @@ Landing page estática do **Chaos Party** (alpha Android) no Vercel, com os
 downloads servidos pelas Releases do GitHub.
 
 - Site: https://chaospartyalpha.vercel.app/
-- Jogar no navegador: https://chaospartyalpha.vercel.app/play/
+- Jogar no navegador: https://chaospartyalpha.vercel.app/play/ (PC e celular, sem instalar nada)
 - Download: https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk
 - Releases: https://github.com/Uzzoper/chaos-party-alpha/releases
 
@@ -12,6 +12,8 @@ downloads servidos pelas Releases do GitHub.
 
 - `index.html`, `style.css` e `script.js` (local, sem analytics e sem scripts de terceiros).
 - `assets/`: ícone, screenshots e vídeo de gameplay.
+- `play/`: build web do jogo (Godot → Web), jogável no navegador no PC e no
+  celular — no celular funciona inclinando o celular ou com botões na tela.
 - **Nada do código do jogo**: o projeto Godot fica no repositório privado do jogo.
 
 ## Local
