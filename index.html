@@ -17,66 +17,46 @@
       <span>CHAOS PARTY</span>
     </a>
     <nav class="site-nav" aria-label="Seções">
-      <a href="#gameplay">Gameplay</a>
-      <a href="#diferenciais">Por que jogar?</a>
-      <a href="#download">Download</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#como-instalar">Como instalar</a>
+      <a href="#relatar-erros">Relatar erros</a>
+      <a href="#creditos">Créditos</a>
+      <a href="#termos">Termos & Condições</a>
     </nav>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-
+        <p class="kicker">Chaos Party Racing</p>
         <p class="badge">Alpha · Android e PC</p>
         <h1 id="hero-title">CHAOS PARTY</h1>
-
-        <p class="lead">Escolha seu kart, faça a curva no drift e tente chegar na frente. São 10 karts na pista e muita coisa pode acontecer em três voltas.</p>
-        <div class="download-picker" data-download-picker>
-          <div class="download-primary-row">
-            <a class="cta download-primary" data-primary-download href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Baixar para Android</a>
-            <a class="hero-web-link" href="play/">Jogar no navegador</a>
-          </div>
-          <button type="button" class="hero-platform-toggle" data-platform-toggle aria-expanded="false">Outros sistemas <span aria-hidden="true">⌄</span></button>
-          <div class="platform-menu" data-platform-menu hidden>
-            <p class="platform-menu-title">Escolha seu sistema</p>
-            <a class="platform-option" data-platform-download="android" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Android (APK)</a>
-            <a class="platform-option" data-platform-download="windows" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Windows (zip)</a>
-            <a class="platform-option" data-platform-download="linux" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux (zip)</a>
-          </div>
+        <p class="tagline">Nenhuma corrida sai como planejado.</p>
+        <p class="lead">Corrida 3D arcade com caos, drift e pista acelerada. A alpha já está disponível.</p>
+        <div class="cta-group">
+          <a class="cta" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Baixar para Android</a>
+          <a class="cta cta-secondary" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Windows</a>
+          <a class="cta cta-secondary" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux</a>
         </div>
-        <p class="cta-note">Versão web experimental.</p>
+        <p class="cta-note">Android · Windows · Linux · alpha</p>
       </div>
 
-      <div class="hero-art">
-        <img class="hero-scene" src="assets/videos/trailer-poster.webp" alt="Karts na pista de Chaos Party" width="1920" height="1080" fetchpriority="high">
-      </div>
-    </section>
-
-    <section id="gameplay" class="section panel" aria-labelledby="gameplay-title">
-      <h2 id="gameplay-title" class="section-title">Gameplay</h2>
-      <figure class="shot">
-        <video class="gameplay-video" controls loop playsinline preload="metadata" poster="assets/videos/trailer-poster.webp" width="1920" height="1080">
-          <source src="assets/videos/trailer.mp4" type="video/mp4">
-          Seu navegador não suporta vídeo HTML5. <a href="assets/videos/trailer.mp4">Baixe o clipe</a>.
-        </video>
-        <figcaption>Trailer da alpha: 10 karts na pista em oito.</figcaption>
-      </figure>
-      <div class="shots">
-        <figure class="shot">
-          <img src="assets/screenshots/gameplay-1.webp" alt="Cruzando a linha de chegada com o tempo da volta" loading="lazy" width="1920" height="1080">
-          <figcaption>Cruzando a linha com o tempo da volta.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/screenshots/gameplay-2.webp" alt="Painel de chegada com o resultado da corrida" loading="lazy" width="1920" height="1080">
-          <figcaption>Painel de chegada com o resultado.</figcaption>
-        </figure>
+      <div class="hero-art" aria-hidden="true">
+        <span class="speed-line speed-line-a"></span>
+        <span class="speed-line speed-line-b"></span>
+        <span class="speed-line speed-line-c"></span>
+        <div class="art-stack">
+          <img class="icon" src="assets/icon.png" alt="" width="160" height="160">
+          <span class="art-label">10 karts · 3 voltas · Drift</span>
+        </div>
       </div>
     </section>
 
-
+    <div class="checkered checkered-wide" aria-hidden="true"></div>
 
     <section id="diferenciais" class="section" aria-labelledby="diferenciais-title">
-      <h2 id="diferenciais-title" class="section-title">Por que jogar?</h2>
+      <p class="section-kicker">Diferenciais</p>
+      <h2 id="diferenciais-title" class="section-title">Caos com regras claras.</h2>
       <div class="feature-grid">
         <article class="feature-card">
           <span class="feature-tag">10 karts</span>
@@ -111,22 +91,38 @@
       </div>
     </section>
 
-    <section id="download" class="section panel download-panel" aria-labelledby="download-title">
-      <h2 id="download-title" class="section-title">Baixar a alpha</h2>
-      <p>Downloads diretos da Release mais recente no GitHub. No Android, instale por cima: atualizações mantêm a assinatura.</p>
-      <div class="download-picker" data-download-picker>
-        <div class="download-primary-row">
-          <a class="cta download-primary" data-primary-download href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Baixar para Android</a>
-        </div>
-        <button type="button" class="hero-platform-toggle" data-platform-toggle aria-expanded="false">Outro sistema <span aria-hidden="true">⌄</span></button>
-        <div class="platform-menu" data-platform-menu hidden>
-          <p class="platform-menu-title">Escolha seu sistema</p>
-          <a class="platform-option" data-platform-download="android" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Android (APK)</a>
-          <a class="platform-option" data-platform-download="windows" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Windows (zip)</a>
-          <a class="platform-option" data-platform-download="linux" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux (zip)</a>
-        </div>
+    <section id="gameplay" class="section panel" aria-labelledby="gameplay-title">
+      <p class="section-kicker">Gameplay</p>
+      <h2 id="gameplay-title" class="section-title">Corrida de verdade.</h2>
+      <figure class="shot">
+        <video class="gameplay-video" controls loop playsinline preload="metadata" poster="assets/videos/trailer-poster.webp" width="1920" height="1080">
+          <source src="assets/videos/trailer.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5. <a href="assets/videos/trailer.mp4">Baixe o clipe</a>.
+        </video>
+        <figcaption>Trailer da alpha: 10 karts na pista em oito.</figcaption>
+      </figure>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/screenshots/gameplay-1.webp" alt="Cruzando a linha de chegada com o tempo da volta" loading="lazy" width="1920" height="1080">
+          <figcaption>Cruzando a linha com o tempo da volta.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/gameplay-2.webp" alt="Painel de chegada com o resultado da corrida" loading="lazy" width="1920" height="1080">
+          <figcaption>Painel de chegada com o resultado.</figcaption>
+        </figure>
       </div>
-      <p class="download-meta" id="download-meta" data-repo="Uzzoper/chaos-party-alpha" data-asset="chaos-party.apk">Alpha 0.8 · Android · Windows · Linux</p>
+    </section>
+
+    <section id="download" class="section panel download-panel" aria-labelledby="download-title">
+      <p class="section-kicker">Download</p>
+      <h2 id="download-title" class="section-title">Baixe a alpha.</h2>
+      <p>Downloads diretos da Release mais recente no GitHub. No Android, instale por cima: atualizações mantêm a assinatura.</p>
+      <div class="cta-group">
+        <a class="cta" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Android (APK)</a>
+        <a class="cta cta-secondary" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Windows (zip)</a>
+        <a class="cta cta-secondary" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux (zip)</a>
+      </div>
+      <p class="download-meta" id="download-meta" data-repo="Uzzoper/chaos-party-alpha" data-asset="chaos-party.apk">Alpha · Android · Windows · Linux</p>
       <p class="cta-note">PC: baixe o zip, extraia e rode o executável.</p>
       <a class="cta cta-secondary" href="play/">Jogar no navegador</a>
       <p class="cta-note">Experimental · PC e celular</p>
@@ -135,40 +131,13 @@
 
     <section id="como-instalar" class="section panel" aria-labelledby="como-instalar-title">
       <p class="section-kicker">Como instalar</p>
-      <h2 id="como-instalar-title" class="section-title">Como instalar no seu dispositivo.</h2>
-      <p class="install-note" id="install-note">Mostrando instruções para <strong id="install-platform-label">seu sistema</strong>.</p>
-
-      <div class="install-block" data-install-platform="android">
-        <h3>Android (APK)</h3>
-        <ol class="steps">
-          <li>Baixe o APK pelo botão de download.</li>
-          <li>Se o Android pedir, permita instalar apps de <strong>fontes desconhecidas</strong> para o navegador/app usado no download (o nome da tela varia por aparelho).</li>
-          <li>Abra o arquivo baixado e toque em <strong>Instalar</strong>. O aviso de fora da Play Store é normal nesta alpha.</li>
-          <li>Para atualizar, instale o novo APK por cima (a assinatura é mantida).</li>
-        </ol>
-      </div>
-
-      <div class="install-block" data-install-platform="windows">
-        <h3>Windows</h3>
-        <ol class="steps">
-          <li>Baixe o arquivo <strong>.zip</strong> do Windows.</li>
-          <li>Extraia o zip (botão direito → <strong>Extrair tudo</strong>).</li>
-          <li>Abra a pasta extraída e execute <strong>chaos-party.exe</strong>.</li>
-          <li>Se o Windows SmartScreen avisar, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong> (normal para alpha fora da loja).</li>
-        </ol>
-      </div>
-
-      <div class="install-block" data-install-platform="linux">
-        <h3>Linux</h3>
-        <ol class="steps">
-          <li>Baixe o arquivo <strong>.zip</strong> do Linux.</li>
-          <li>Extraia o zip.</li>
-          <li>Dê permissão de execução ao arquivo <code>chaos-party.x86_64</code> (pelo gerenciador de arquivos ou com <code>chmod +x chaos-party.x86_64</code>).</li>
-          <li>Execute o arquivo para jogar.</li>
-        </ol>
-      </div>
-
-      <p class="install-switch">Ver instruções para: <button type="button" class="link-button" data-install-switch="android">Android</button> · <button type="button" class="link-button" data-install-switch="windows">Windows</button> · <button type="button" class="link-button" data-install-switch="linux">Linux</button></p>
+      <h2 id="como-instalar-title" class="section-title">Como instalar o APK.</h2>
+      <ol class="steps">
+        <li><strong>Só para Android.</strong> Não instale sem confiar na origem.</li>
+        <li>Permita instalar apps de <strong>fontes desconhecidas</strong>: em <code>Configurações → Apps → Acesso especial → Instalar apps desconhecidos</code>, habilite para o navegador ou app usado no download (o nome da tela varia por aparelho).</li>
+        <li>Abra o arquivo baixado e instale. O Android avisa que não veio da Play Store — isso é normal para esta alpha.</li>
+        <li>Baixe pelo botão de download. Se o Android bloquear, é o aviso normal de app fora da Play Store.</li>
+      </ol>
     </section>
 
     <section id="relatar-erros" class="section panel" aria-labelledby="relatar-erros-title">
@@ -315,10 +284,9 @@
   <footer class="site-footer">
     <div class="footer-brand">
       <img src="assets/icon.png" alt="" width="32" height="32" loading="lazy">
-      <span><strong>CHAOS PARTY</strong> · Alpha · Android e PC</span>
+      <span><strong>CHAOS PARTY</strong> · Alpha · só Android</span>
     </div>
     <nav class="footer-links" aria-label="Rodapé">
-      <a href="#creditos">Créditos</a>
       <a href="#termos">Termos &amp; Condições</a>
       <a href="mailto:juanperuzzo.dev@gmail.com">Relatar erros</a>
       <a href="#hero-title">Voltar ao topo</a>
