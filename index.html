@@ -122,7 +122,7 @@
         <a class="cta cta-secondary" data-platform-download="windows" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Windows (zip)</a>
         <a class="cta cta-secondary" data-platform-download="linux" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux (zip)</a>
       </div>
-      <p class="download-meta" id="download-meta" data-repo="Uzzoper/chaos-party-alpha" data-asset="chaos-party.apk">Alpha · Android · tamanho aproximado 28 MB</p>
+      <p class="download-meta" id="download-meta" data-repo="Uzzoper/chaos-party-alpha" data-asset="chaos-party.apk">Alpha 0.8 · Android · Windows · Linux</p>
       <p class="cta-note">PC: baixe o zip, extraia e rode o executável.</p>
       <a class="cta cta-secondary" href="play/">Jogar no navegador</a>
       <p class="cta-note">Experimental · PC e celular</p>
@@ -131,13 +131,40 @@
 
     <section id="como-instalar" class="section panel" aria-labelledby="como-instalar-title">
       <p class="section-kicker">Como instalar</p>
-      <h2 id="como-instalar-title" class="section-title">Como instalar o APK.</h2>
-      <ol class="steps">
-        <li><strong>Só para Android.</strong> Não instale sem confiar na origem.</li>
-        <li>Permita instalar apps de <strong>fontes desconhecidas</strong>: em <code>Configurações → Apps → Acesso especial → Instalar apps desconhecidos</code>, habilite para o navegador ou app usado no download (o nome da tela varia por aparelho).</li>
-        <li>Abra o arquivo baixado e instale. O Android avisa que não veio da Play Store — isso é normal para esta alpha.</li>
-        <li>Baixe pelo botão de download. Se o Android bloquear, é o aviso normal de app fora da Play Store.</li>
-      </ol>
+      <h2 id="como-instalar-title" class="section-title">Como instalar no seu dispositivo.</h2>
+      <p class="install-note" id="install-note">Mostrando instruções para <strong id="install-platform-label">seu sistema</strong>.</p>
+
+      <div class="install-block" data-install-platform="android">
+        <h3>Android (APK)</h3>
+        <ol class="steps">
+          <li>Baixe o APK pelo botão de download.</li>
+          <li>Se o Android pedir, permita instalar apps de <strong>fontes desconhecidas</strong> para o navegador/app usado no download (o nome da tela varia por aparelho).</li>
+          <li>Abra o arquivo baixado e toque em <strong>Instalar</strong>. O aviso de fora da Play Store é normal nesta alpha.</li>
+          <li>Para atualizar, instale o novo APK por cima (a assinatura é mantida).</li>
+        </ol>
+      </div>
+
+      <div class="install-block" data-install-platform="windows">
+        <h3>Windows</h3>
+        <ol class="steps">
+          <li>Baixe o arquivo <strong>.zip</strong> do Windows.</li>
+          <li>Extraia o zip (botão direito → <strong>Extrair tudo</strong>).</li>
+          <li>Abra a pasta extraída e execute <strong>chaos-party.exe</strong>.</li>
+          <li>Se o Windows SmartScreen avisar, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong> (normal para alpha fora da loja).</li>
+        </ol>
+      </div>
+
+      <div class="install-block" data-install-platform="linux">
+        <h3>Linux</h3>
+        <ol class="steps">
+          <li>Baixe o arquivo <strong>.zip</strong> do Linux.</li>
+          <li>Extraia o zip.</li>
+          <li>Dê permissão de execução ao arquivo <code>chaos-party.x86_64</code> (pelo gerenciador de arquivos ou com <code>chmod +x chaos-party.x86_64</code>).</li>
+          <li>Execute o arquivo para jogar.</li>
+        </ol>
+      </div>
+
+      <p class="install-switch">Ver instruções para: <button type="button" class="link-button" data-install-switch="android">Android</button> · <button type="button" class="link-button" data-install-switch="windows">Windows</button> · <button type="button" class="link-button" data-install-switch="linux">Linux</button></p>
     </section>
 
     <section id="relatar-erros" class="section panel" aria-labelledby="relatar-erros-title">
@@ -151,12 +178,12 @@
       <h2 id="faq-title" class="section-title">Perguntas rápidas.</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>É iOS?</summary>
-          <p>Não. A alpha é só Android.</p>
+          <summary>Tem para iPhone (iOS)?</summary>
+          <p>Por enquanto não. A alpha está disponível para Android e PC (Windows/Linux).</p>
         </details>
         <details class="faq-item">
           <summary>Já dá para baixar?</summary>
-          <p>Sim, pelo botão de download acima. É um APK, só Android.</p>
+          <p>Sim. Tem APK para Android e versões para Windows e Linux (além da versão web experimental).</p>
         </details>
         <details class="faq-item">
           <summary>Preciso permitir fontes desconhecidas?</summary>

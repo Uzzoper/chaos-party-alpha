@@ -888,3 +888,19 @@ h1::after {
 .cta-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;}
 .cta-group .cta{margin:0;}
 .hero-copy .cta-group{justify-content:flex-start;}
+
+/* Install platform switch */
+.install-note { margin: 0 0 1rem; color: var(--muted); }
+.install-block h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.install-switch { margin-top: 1rem; color: var(--muted); }
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-button.is-active { color: var(--paper); text-decoration: none; }

@@ -11,8 +11,36 @@
     return "android";
   }
 
-  function applyPlatform() {
-    var platform = detectPlatform();
+  function platformLabel(platform) {
+    if (platform === "windows") return "Windows";
+    if (platform === "linux") return "Linux";
+    return "Android";
+  }
+
+  function applyInstall(platform) {
+    var blocks = document.querySelectorAll("[data-install-platform]");
+    if (!blocks.length) return;
+    var found = false;
+    blocks.forEach(function (block) {
+      var match = block.getAttribute("data-install-platform") === platform;
+      block.style.display = match ? "" : "none";
+      if (match) found = true;
+    });
+    if (!found) {
+      blocks.forEach(function (block) { block.style.display = ""; });
+    }
+    var label = document.getElementById("install-platform-label");
+    if (label) label.textContent = platformLabel(platform);
+
+    var switches = document.querySelectorAll("[data-install-switch]");
+    switches.forEach(function (btn) {
+      var active = btn.getAttribute("data-install-switch") === platform;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function applyPlatform(platform) {
     var groups = document.querySelectorAll("[data-download-group]");
     groups.forEach(function (group) {
       var links = Array.prototype.slice.call(group.querySelectorAll("[data-platform-download]"));
@@ -44,13 +72,22 @@
         var tag = String(data.tag_name || "").replace(/^v/, "");
         var parts = ["Alpha"];
         if (tag) parts.push(tag.replace(/-alpha$/, ""));
-        parts.push("Android");
-        if (asset && asset.size) parts.push((asset.size / 1048576).toFixed(1) + " MB");
+        parts.push("Android · Windows · Linux");
+        if (asset && asset.size) parts.push("APK " + (asset.size / 1048576).toFixed(1) + " MB");
         meta.textContent = parts.join(" · ");
       })
       .catch(function () { /* mantém o fallback estático */ });
   }
 
-  applyPlatform();
+  var platform = detectPlatform();
+  applyPlatform(platform);
+  applyInstall(platform);
+
+  document.querySelectorAll("[data-install-switch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyInstall(btn.getAttribute("data-install-switch"));
+    });
+  });
+
   updateMeta();
 })();
