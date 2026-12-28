@@ -1,13 +1,19 @@
 // Script local, sem terceiros nem analytics.
-// Preenche versão/tamanho do APK e destaca o download do sistema da pessoa.
+// Detecta sistema, destaca download e mostra tutorial de instalação adequado.
 (function () {
+  var DOWNLOADS = {
+    android: { label: "Baixar para Android", href: "https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk" },
+    windows: { label: "Baixar para Windows", href: "https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip" },
+    linux: { label: "Baixar para Linux", href: "https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip" }
+  };
+
   function detectPlatform() {
     var ua = navigator.userAgent || "";
     if (/Android/i.test(ua)) return "android";
     if (/iPhone|iPad|iPod/i.test(ua)) return "android"; // sem build iOS: oferece Android/web
     if (/Win/i.test(ua)) return "windows";
     if (/Linux/i.test(ua)) return "linux";
-    if (/Mac/i.test(ua)) return "windows"; // sem build mac: sugestão neutra via Windows/PC
+    if (/Mac/i.test(ua)) return "windows"; // sem build mac: sugestão neutra
     return "android";
   }
 
@@ -15,6 +21,47 @@
     if (platform === "windows") return "Windows";
     if (platform === "linux") return "Linux";
     return "Android";
+  }
+
+  function applyPlatform(platform) {
+    var target = DOWNLOADS[platform] || DOWNLOADS.android;
+    document.querySelectorAll("[data-download-picker]").forEach(function (picker) {
+      var primary = picker.querySelector("[data-primary-download]");
+      var toggle = picker.querySelector("[data-platform-toggle]");
+      var menu = picker.querySelector("[data-platform-menu]");
+      if (primary) {
+        primary.textContent = target.label;
+        primary.href = target.href;
+        primary.setAttribute("data-platform-download", platform);
+      }
+      if (menu) {
+        menu.hidden = true;
+        menu.querySelectorAll("[data-platform-download]").forEach(function (opt) {
+          var isCurrent = opt.getAttribute("data-platform-download") === platform;
+          opt.classList.toggle("is-current", isCurrent);
+        });
+      }
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.onclick = function () {
+          var open = menu && menu.hidden;
+          if (menu) menu.hidden = !open;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+      }
+    });
+
+    // fecha ao clicar fora
+    document.addEventListener("click", function (e) {
+      document.querySelectorAll("[data-download-picker]").forEach(function (picker) {
+        var toggle = picker.querySelector("[data-platform-toggle]");
+        var menu = picker.querySelector("[data-platform-menu]");
+        if (!menu || menu.hidden) return;
+        if (picker.contains(e.target)) return;
+        menu.hidden = true;
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
   function applyInstall(platform) {
@@ -37,23 +84,6 @@
       var active = btn.getAttribute("data-install-switch") === platform;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
-
-  function applyPlatform(platform) {
-    var groups = document.querySelectorAll("[data-download-group]");
-    groups.forEach(function (group) {
-      var links = Array.prototype.slice.call(group.querySelectorAll("[data-platform-download]"));
-      if (!links.length) return;
-      var primary = null;
-      links.forEach(function (link) {
-        var match = link.getAttribute("data-platform-download") === platform;
-        link.classList.toggle("cta-secondary", !match);
-        if (match && !primary) primary = link;
-      });
-      if (primary) {
-        group.insertBefore(primary, group.firstChild);
-      }
     });
   }
 
