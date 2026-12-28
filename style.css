@@ -885,5 +885,6 @@ h1::after {
   box-shadow: var(--shadow);
 }
 
-.cta-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.cta-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;}
 .cta-group .cta{margin:0;}
+.hero-copy .cta-group{justify-content:flex-start;}
