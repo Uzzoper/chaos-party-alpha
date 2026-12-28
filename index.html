@@ -17,27 +17,26 @@
       <span>CHAOS PARTY</span>
     </a>
     <nav class="site-nav" aria-label="Seções">
-      <a href="#diferenciais">Diferenciais</a>
-      <a href="#como-instalar">Como instalar</a>
-      <a href="#relatar-erros">Relatar erros</a>
-      <a href="#creditos">Créditos</a>
-      <a href="#termos">Termos & Condições</a>
+      <a href="#gameplay">Gameplay</a>
+      <a href="#diferenciais">Por que jogar?</a>
+      <a href="#download">Download</a>
     </nav>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">Chaos Party Racing</p>
+
         <p class="badge">Alpha · Android e PC</p>
         <h1 id="hero-title">CHAOS PARTY</h1>
-        <p class="tagline">Nenhuma corrida sai como planejado.</p>
-        <p class="lead">Corrida 3D arcade com caos, drift e pista acelerada. A alpha já está disponível.</p>
+
+        <p class="lead">Escolha seu kart, faça a curva no drift e tente chegar na frente. São 10 karts na pista e muita coisa pode acontecer em três voltas.</p>
         <div class="download-picker" data-download-picker>
           <div class="download-primary-row">
             <a class="cta download-primary" data-primary-download href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Baixar para Android</a>
-            <button type="button" class="platform-toggle" data-platform-toggle aria-expanded="false" aria-haspopup="true">Outro sistema</button>
+            <a class="hero-web-link" href="play/">Jogar no navegador</a>
           </div>
+          <button type="button" class="hero-platform-toggle" data-platform-toggle aria-expanded="false">Outros sistemas <span aria-hidden="true">⌄</span></button>
           <div class="platform-menu" data-platform-menu hidden>
             <p class="platform-menu-title">Escolha seu sistema</p>
             <a class="platform-option" data-platform-download="android" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Android (APK)</a>
@@ -45,25 +44,39 @@
             <a class="platform-option" data-platform-download="linux" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux (zip)</a>
           </div>
         </div>
-        <p class="cta-note">APK Android · Windows · Linux · alpha</p>
+        <p class="cta-note">Versão web experimental.</p>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <span class="speed-line speed-line-a"></span>
-        <span class="speed-line speed-line-b"></span>
-        <span class="speed-line speed-line-c"></span>
-        <div class="art-stack">
-          <img class="icon" src="assets/icon.png" alt="" width="160" height="160">
-          <span class="art-label">10 karts · 3 voltas · Drift</span>
-        </div>
+      <div class="hero-art">
+        <img class="hero-scene" src="assets/videos/trailer-poster.webp" alt="Karts na pista de Chaos Party" width="1920" height="1080" fetchpriority="high">
       </div>
     </section>
 
-    <div class="checkered checkered-wide" aria-hidden="true"></div>
+    <section id="gameplay" class="section panel" aria-labelledby="gameplay-title">
+      <h2 id="gameplay-title" class="section-title">Gameplay</h2>
+      <figure class="shot">
+        <video class="gameplay-video" controls loop playsinline preload="metadata" poster="assets/videos/trailer-poster.webp" width="1920" height="1080">
+          <source src="assets/videos/trailer.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5. <a href="assets/videos/trailer.mp4">Baixe o clipe</a>.
+        </video>
+        <figcaption>Trailer da alpha: 10 karts na pista em oito.</figcaption>
+      </figure>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/screenshots/gameplay-1.webp" alt="Cruzando a linha de chegada com o tempo da volta" loading="lazy" width="1920" height="1080">
+          <figcaption>Cruzando a linha com o tempo da volta.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/gameplay-2.webp" alt="Painel de chegada com o resultado da corrida" loading="lazy" width="1920" height="1080">
+          <figcaption>Painel de chegada com o resultado.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
 
     <section id="diferenciais" class="section" aria-labelledby="diferenciais-title">
-      <p class="section-kicker">Diferenciais</p>
-      <h2 id="diferenciais-title" class="section-title">Caos com regras claras.</h2>
+      <h2 id="diferenciais-title" class="section-title">Por que jogar?</h2>
       <div class="feature-grid">
         <article class="feature-card">
           <span class="feature-tag">10 karts</span>
@@ -98,31 +111,8 @@
       </div>
     </section>
 
-    <section id="gameplay" class="section panel" aria-labelledby="gameplay-title">
-      <p class="section-kicker">Gameplay</p>
-      <h2 id="gameplay-title" class="section-title">Corrida de verdade.</h2>
-      <figure class="shot">
-        <video class="gameplay-video" controls loop playsinline preload="metadata" poster="assets/videos/trailer-poster.webp" width="1920" height="1080">
-          <source src="assets/videos/trailer.mp4" type="video/mp4">
-          Seu navegador não suporta vídeo HTML5. <a href="assets/videos/trailer.mp4">Baixe o clipe</a>.
-        </video>
-        <figcaption>Trailer da alpha: 10 karts na pista em oito.</figcaption>
-      </figure>
-      <div class="shots">
-        <figure class="shot">
-          <img src="assets/screenshots/gameplay-1.webp" alt="Cruzando a linha de chegada com o tempo da volta" loading="lazy" width="1920" height="1080">
-          <figcaption>Cruzando a linha com o tempo da volta.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/screenshots/gameplay-2.webp" alt="Painel de chegada com o resultado da corrida" loading="lazy" width="1920" height="1080">
-          <figcaption>Painel de chegada com o resultado.</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section id="download" class="section panel download-panel" aria-labelledby="download-title">
-      <p class="section-kicker">Download</p>
-      <h2 id="download-title" class="section-title">Baixe a alpha.</h2>
+      <h2 id="download-title" class="section-title">Baixar a alpha</h2>
       <p>Downloads diretos da Release mais recente no GitHub. No Android, instale por cima: atualizações mantêm a assinatura.</p>
       <div class="download-picker" data-download-picker>
         <div class="download-primary-row">
@@ -325,9 +315,10 @@
   <footer class="site-footer">
     <div class="footer-brand">
       <img src="assets/icon.png" alt="" width="32" height="32" loading="lazy">
-      <span><strong>CHAOS PARTY</strong> · Alpha · só Android</span>
+      <span><strong>CHAOS PARTY</strong> · Alpha · Android e PC</span>
     </div>
     <nav class="footer-links" aria-label="Rodapé">
+      <a href="#creditos">Créditos</a>
       <a href="#termos">Termos &amp; Condições</a>
       <a href="mailto:juanperuzzo.dev@gmail.com">Relatar erros</a>
       <a href="#hero-title">Voltar ao topo</a>

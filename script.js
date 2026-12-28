@@ -109,6 +109,18 @@
       .catch(function () { /* mantém o fallback estático */ });
   }
 
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll("[data-download-picker]").forEach(function (picker) {
+      var menu = picker.querySelector("[data-platform-menu]");
+      var toggle = picker.querySelector("[data-platform-toggle]");
+      if (!menu || menu.hidden || !toggle) return;
+      menu.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    });
+  });
+
   var platform = detectPlatform();
   applyPlatform(platform);
   applyInstall(platform);
