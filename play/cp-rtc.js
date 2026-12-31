@@ -22,7 +22,11 @@
   'use strict';
 
   var DEFAULT_RELAY = 'https://chaos-party-relay.onrender.com';
-  var ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
+  var ICE_SERVERS = [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun.cloudflare.com:3478' },
+  ];
 
   function relayBase(http) {
     return String(http || DEFAULT_RELAY).replace(/\/+$/, '');
@@ -94,10 +98,14 @@
       };
       newPc.onconnectionstatechange = function () {
         var st = newPc.connectionState;
+        emit('onState', st);
         if (st === 'failed' || st === 'closed') {
           rtcOpen = false;
           emit('onRtc', false);
         }
+      };
+      newPc.oniceconnectionstatechange = function () {
+        emit('onIceState', newPc.iceConnectionState);
       };
     }
 

@@ -95,6 +95,7 @@
     '<div id="cpQr"></div>' +
     '<p id="cpUrl"></p>' +
     '<div id="cpStatus">Conectando...</div>' +
+    '<div id="cpIce" style="font-size:11px;color:#8fa0af;text-align:center;margin:-4px 0 8px;min-height:14px;"></div>' +
     '<div id="cpRow"><button id="cpCopy" type="button">Copiar link</button>' +
     '<button id="cpToggle" type="button">Esconder</button></div>';
 
@@ -206,6 +207,10 @@
     onRtc: function (open) {
       window.__cpRtcOpen = !!open;
       if (open) setStatus('ok', 'Celular conectado (direto)');
+    },
+    onIceState: function (s) {
+      var el = panel.querySelector('#cpIce');
+      if (el) el.textContent = s ? ('P2P: ' + s) : '';
     },
   });
 

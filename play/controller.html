@@ -132,6 +132,7 @@
   const RELAY_HTTP = (qs.get('relay') || 'https://chaos-party-relay.onrender.com').replace(/\/+$/, '');
   let hostPresent = false;
   let rtcDirect = false;
+  let iceState = '';
 
   const secure = (typeof window.isSecureContext === 'boolean')
     ? window.isSecureContext
@@ -169,13 +170,14 @@
       onWs: (open) => { if (!open) { hostPresent = false; setConn(false, 'Desconectado'); } },
       onPresence: (n) => {
         hostPresent = (n || 0) >= 2;
-        if (!rtcDirect) setConn(hostPresent ? true : 'warn', hostPresent ? 'Jogo conectado' : 'Aguardando jogo...');
+        if (!rtcDirect) setConn(hostPresent ? true : 'warn', hostPresent ? 'Jogo conectado (servidor)' : 'Aguardando jogo...');
       },
       onRtc: (open) => {
         rtcDirect = !!open;
         if (open) setConn(true, 'Jogo conectado (direto)');
         else if (hostPresent) setConn(true, 'Jogo conectado (servidor)');
       },
+      onIceState: (s) => { iceState = s || ''; },
     });
     return true;
   }
@@ -350,7 +352,8 @@
     else setSensor('Sem leitura ainda - toque em ATIVAR', 'warn');
     dbgEl.textContent = 'sala=' + ROOM + ' ctx=' + (secure ? 'seguro' : 'inseguro') +
       ' ang=' + lastAngle + ' sx=' + lastSx.toFixed(2) +
-      ' m=' + motionCount + ' o=' + orientCount;
+      ' m=' + motionCount + ' o=' + orientCount +
+      ' ice=' + (iceState || '-') + (rtcDirect ? ' dc' : ' ws');
   }
 
   ensureListeners();
