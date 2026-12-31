@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Chaos Party - Controle</title>
+<style>
+  :root { --bg:#11161d; --panel:#1b2430; --amber:#ffab38; --text:#e6e5de; --red:#d95b4a; --green:#4dbb7a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, sans-serif; touch-action:none; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  #app { height:100%; display:flex; flex-direction:column; padding:8px 10px; gap:6px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  h1 { margin:0; font-size:17px; color:var(--amber); letter-spacing:1px; }
+  #status { font-size:11px; padding:5px 10px; border-radius:999px; background:#333; white-space:nowrap; font-weight:700; }
+  #status.ok { background:#1f5a3a; color:#bff0d0; }
+  #status.bad { background:#5a2a24; color:#ffd2cc; }
+  #status.warn { background:#5a4a1f; color:#ffd98a; }
+  #main { flex:1; display:grid; grid-template-columns: 0.95fr 1.25fr 0.95fr; gap:8px; min-height:0; }
+  .col { display:flex; flex-direction:column; gap:8px; min-height:0; }
+  #tiltBox { background:var(--panel); border:1px solid #2b3541; border-radius:12px; padding:8px 10px; display:flex; flex-direction:column; justify-content:center; gap:6px; min-height:0; overflow:hidden; }
+  #tiltRow { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .lbl { font-size:12px; color:#aeb7c2; letter-spacing:1px; font-weight:700; }
+  #tiltValue { font-size:26px; font-variant-numeric:tabular-nums; min-width:84px; text-align:center; font-weight:800; }
+  #tiltBarWrap { height:20px; background:#0c1016; border-radius:10px; position:relative; overflow:hidden; }
+  #tiltBar { position:absolute; top:0; bottom:0; left:50%; width:6px; margin-left:-3px; background:var(--amber); border-radius:4px; }
+  #tiltCenter { position:absolute; left:50%; top:2px; bottom:2px; width:2px; margin-left:-1px; background:#55606d; }
+  .pill { font-size:11px; text-align:center; padding:5px 8px; border-radius:999px; background:#2a3340; color:#c6cfd9; font-weight:600; }
+  .pill.ok { background:#1f5a3a; color:#bff0d0; }
+  .pill.bad { background:#5a2a24; color:#ffd2cc; }
+  .pill.warn { background:#3a2f17; color:#ffd98a; }
+  #calibrate { width:100%; padding:10px 8px; font-size:14px; font-weight:800; border-radius:10px; border:1px solid #5a4a2a; background:#3a2f17; color:#ffd98a; }
+  #invertBtn { width:100%; padding:7px 8px; font-size:12px; border-radius:9px; border:1px solid #44505d; background:#222b36; color:var(--text); }
+  .btn { border:none; border-radius:16px; font-size:23px; font-weight:800; color:#111; letter-spacing:.5px; touch-action:none; flex:1; min-height:64px; }
+  .btn:active, .btn.pressed { filter:brightness(1.18); transform:scale(.985); }
+  #btnBrake { background:var(--red); color:#fff; }
+  #btnThrottle { background:var(--green); color:#0f1a14; }
+  #btnDrift { background:var(--amber); color:#1a1408; }
+  #btnPause { background:#2b3541; color:#e6e5de; flex:0 0 auto; align-self:center; min-height:34px; height:34px; padding:0 28px; font-size:13px; border-radius:999px; }
+  #dbg { font-size:9px; line-height:1.35; color:#6b7684; text-align:center; font-variant-numeric:tabular-nums; word-break:break-all; }
+  #hint { font-size:10px; color:#8f99a5; text-align:center; }
+  #rotate { display:none; position:fixed; inset:0; background:rgba(17,22,29,.97); z-index:99; align-items:center; justify-content:center; text-align:center; padding:24px; }
+  #rotate .box { max-width:340px; }
+  #rotate .phone { font-size:64px; margin-bottom:14px; animation:rot 1.6s ease-in-out infinite; }
+  @keyframes rot { 0%,30% { transform:rotate(0deg);} 60%,100% { transform:rotate(90deg);} }
+  #rotate h2 { color:var(--amber); margin:0 0 10px 0; font-size:27px; }
+  #rotate p { margin:0; color:#d7dde3; font-size:16px; line-height:1.4; }
+  @media (orientation: portrait) { #rotate { display:flex; } }
+  @media (max-height: 380px) {
+    #dbg { display:none; }
+    #tiltBox { gap:4px; }
+    .btn { min-height:54px; }
+  }
+</style>
+</head>
+<body>
+<div id="rotate"><div class="box"><div class="phone">📱</div><h2>Vire o celular</h2><p>Use na <b>horizontal</b>, como um volante.<br>Depois toque em <b>Ativar sensor</b>.</p></div></div>
+<div id="app">
+  <header>
+    <h1>CHAOS PARTY</h1>
+    <div id="status" class="bad">Desconectado</div>
+  </header>
+  <div id="main">
+    <div class="col">
+      <button id="btnBrake" class="btn" type="button">FREAR</button>
+      <button id="btnDrift" class="btn" type="button">DRIFT</button>
+    </div>
+    <div id="tiltBox">
+      <div id="tiltRow">
+        <div class="lbl">VOLANTE</div>
+        <div id="tiltValue">0.00</div>
+      </div>
+      <div id="tiltBarWrap"><div id="tiltCenter"></div><div id="tiltBar"></div></div>
+      <div id="sensorStatus" class="pill warn">Toque em ATIVAR SENSOR</div>
+      <button id="calibrate" type="button">Ativar sensor / Calibrar centro</button>
+      <button id="invertBtn" type="button">Inverter direcao: Normal</button>
+      <button id="btnPause" class="btn" type="button">PAUSA</button>
+      <div id="dbg">iniciando...</div>
+    </div>
+    <div class="col">
+      <button id="btnThrottle" class="btn" type="button">ACELERAR</button>
+    </div>
+  </div>
+  <div id="hint">Mantenha esta pagina aberta. A conexao passa pelo servidor da sala; o jogo pode estar na TV ou no PC.</div>
+</div>
+<script src="cp-rtc.js"></script>
+<script>
+(() => {
+  const statusEl = document.getElementById('status');
+  const sensorEl = document.getElementById('sensorStatus');
+  const dbgEl = document.getElementById('dbg');
+  const tiltValueEl = document.getElementById('tiltValue');
+  const tiltBar = document.getElementById('tiltBar');
+  const calibrateBtn = document.getElementById('calibrate');
+  const invertBtn = document.getElementById('invertBtn');
+  const btnThrottle = document.getElementById('btnThrottle');
+  const btnBrake = document.getElementById('btnBrake');
+  const btnDrift = document.getElementById('btnDrift');
+  const btnPause = document.getElementById('btnPause');
+
+  let throttle = 0, brake = 0, drift = 0;
+  let sensorTarget = 0;
+  let sensorSmooth = 0;
+  let steer = 0;
+
+  let invert = 1;
+  try { if (localStorage.getItem('cp_invert') === '-1') invert = -1; } catch (e) {}
+
+  let neutralGravity = 0;
+  let neutralAngle = 0;
+  let lastSx = 0;
+  let lastAngleRaw = 0;
+  let lastAngle = 0;
+  let motionCount = 0;
+  let orientCount = 0;
+  let lastMotionAt = 0;
+  let lastOrientAt = 0;
+  let listenersAdded = false;
+
+  // === Sala via relay (Render). ?room=CODIGO e opcional ?relay=https://host ===
+  const qs = new URLSearchParams(location.search);
+  const ROOM = (qs.get('room') || '').trim().toUpperCase();
+  const RELAY_HTTP = (qs.get('relay') || 'https://chaos-party-relay.onrender.com').replace(/\/+$/, '');
+  let hostPresent = false;
+  let rtcDirect = false;
+
+  const secure = (typeof window.isSecureContext === 'boolean')
+    ? window.isSecureContext
+    : (location.protocol === 'https:');
+
+  function setConn(kind, text) {
+    statusEl.textContent = text;
+    statusEl.className = (kind === true || kind === 'ok') ? 'ok' : (kind === 'warn' ? 'warn' : 'bad');
+  }
+  function setSensor(text, cls) {
+    sensorEl.textContent = text;
+    sensorEl.className = 'pill ' + (cls || '');
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  if (!ROOM) { setConn(false, 'Sala invalida'); setSensor('Abra pelo QR do jogo', 'bad'); }
+
+  // Transporte: WebRTC direto quando possivel; WS no relay como fallback.
+  const room = ROOM ? CPRTC.createRoom({
+    room: ROOM,
+    role: 'controller',
+    relayHttp: RELAY_HTTP,
+    onWs: (open) => { if (!open) { hostPresent = false; setConn(false, 'Desconectado'); } },
+    onPresence: (n) => {
+      hostPresent = (n || 0) >= 2;
+      if (!rtcDirect) setConn(hostPresent ? true : 'warn', hostPresent ? 'Jogo conectado' : 'Aguardando jogo...');
+    },
+    onRtc: (open) => {
+      rtcDirect = !!open;
+      if (open) setConn(true, 'Jogo conectado (direto)');
+      else if (hostPresent) setConn(true, 'Jogo conectado (servidor)');
+    },
+  }) : null;
+
+  function sendState() {
+    if (!room) return;
+    room.sendState({ steer: steer, throttle: throttle, brake: brake, drift: drift ? 1 : 0 });
+  }
+
+  // Evento avulso (ex.: botao de pausa): sempre pelo WS confiavel.
+  function sendOnce(obj) {
+    if (room) room.sendReliable(obj);
+  }
+
+  function render() {
+    tiltValueEl.textContent = steer.toFixed(2);
+    tiltBar.style.left = (50 - steer * 45) + '%';
+  }
+
+  function screenAngle() {
+    let a = 0;
+    try {
+      if (screen.orientation && typeof screen.orientation.angle === 'number') a = screen.orientation.angle;
+      else if (typeof window.orientation === 'number') a = window.orientation;
+    } catch (e) {}
+    a = Math.round(a / 90) * 90;
+    return ((a % 360) + 360) % 360;
+  }
+
+  // Componente da gravidade ao longo do eixo horizontal da tela.
+  // Em paisagem esse eixo e o eixo longo do aparelho (device y); girar o
+  // celular como um volante altera esse valor.
+  function gravityScreenX(acc, angle) {
+    const x = (typeof acc.x === 'number') ? acc.x : 0;
+    const y = (typeof acc.y === 'number') ? acc.y : 0;
+    if (angle === 0) return x;
+    if (angle === 90) return y;
+    if (angle === 180) return -x;
+    return -y; // 270
+  }
+
+  function onMotion(ev) {
+    const acc = ev.accelerationIncludingGravity || ev.acceleration;
+    if (!acc) return;
+    const angle = screenAngle();
+    lastAngle = angle;
+    const sx = gravityScreenX(acc, angle);
+    lastSx = sx;
+    motionCount++;
+    lastMotionAt = Date.now();
+    const raw = sx - neutralGravity;
+    // Convencao do kart: steer positivo = esquerda (tecla A/<-).
+    // O tilt nativo/web do jogo aplica -lateral; espelhamos esse sinal.
+    // ~30 graus (g*sin30 ~= 4.9 m/s2) para curso total do volante.
+    let v = clamp(-raw / 4.9, -1, 1) * invert;
+    if (Math.abs(v) < 0.07) v = 0;
+    sensorTarget = v;
+  }
+
+  function onOrientation(ev) {
+    // Fallback para aparelhos sem accelerationIncludingGravity.
+    if (motionCount > 0) return;
+    const angle = screenAngle();
+    lastAngle = angle;
+    let g = null;
+    if (angle === 90) g = (typeof ev.beta === 'number') ? ev.beta : ev.gamma;
+    else if (angle === 270) g = (typeof ev.beta === 'number') ? -ev.beta : ev.gamma;
+    else if (angle === 180) g = (typeof ev.gamma === 'number') ? -ev.gamma : ev.beta;
+    else g = (typeof ev.gamma === 'number') ? ev.gamma : ev.beta;
+    if (g == null) return;
+    lastAngleRaw = g;
+    orientCount++;
+    lastOrientAt = Date.now();
+    // Mesma convencao do caminho de gravidade: + = esquerda.
+    let v = clamp(-(g - neutralAngle) / 30.0, -1, 1) * invert;
+    if (Math.abs(v) < 0.07) v = 0;
+    sensorTarget = v;
+  }
+
+  function ensureListeners() {
+    if (listenersAdded) return;
+    listenersAdded = true;
+    window.addEventListener('devicemotion', onMotion, true);
+    window.addEventListener('deviceorientation', onOrientation, true);
+  }
+
+  async function requestSensorPermission() {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const r1 = await DeviceOrientationEvent.requestPermission();
+        if (r1 !== 'granted') { setSensor('Permissao de sensor negada', 'bad'); return false; }
+      }
+      if (typeof DeviceMotionEvent !== 'undefined' &&
+          typeof DeviceMotionEvent.requestPermission === 'function') {
+        try { await DeviceMotionEvent.requestPermission(); } catch (e) {}
+      }
+    } catch (e) {}
+    ensureListeners();
+    return true;
+  }
+
+  let wakeLock = null;
+  async function keepAwake() {
+    try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') keepAwake();
+  });
+
+  calibrateBtn.addEventListener('click', async () => {
+    keepAwake();
+    calibrateBtn.textContent = 'Ativando sensor...';
+    await requestSensorPermission();
+    await wait(500);
+    neutralGravity = lastSx;
+    neutralAngle = lastAngleRaw;
+    sensorTarget = 0;
+    sensorSmooth = 0;
+    calibrateBtn.textContent = 'Calibrar centro';
+    updateDiagnostics();
+  });
+
+  invertBtn.addEventListener('click', () => {
+    invert *= -1;
+    try { localStorage.setItem('cp_invert', String(invert)); } catch (e) {}
+    invertBtn.textContent = 'Inverter direcao: ' + (invert > 0 ? 'Normal' : 'Invertida');
+  });
+  invertBtn.textContent = 'Inverter direcao: ' + (invert > 0 ? 'Normal' : 'Invertida');
+
+  function bindHold(el, onDown, onUp) {
+    const down = (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (err) {} el.classList.add('pressed'); onDown(); };
+    const up = (e) => { e.preventDefault(); el.classList.remove('pressed'); onUp(); };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('lostpointercapture', up);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  bindHold(btnThrottle, () => { throttle = 1; }, () => { throttle = 0; });
+  bindHold(btnBrake, () => { brake = 1; }, () => { brake = 0; });
+  bindHold(btnDrift, () => { drift = 1; }, () => { drift = 0; });
+
+  // Pausa é clique único (borda), não segurar.
+  btnPause.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    btnPause.classList.add('pressed');
+    sendOnce({ pause: 1 });
+    setTimeout(() => btnPause.classList.remove('pressed'), 160);
+  });
+  btnPause.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  function updateDiagnostics() {
+    const now = Date.now();
+    const motionFresh = motionCount > 0 && (now - lastMotionAt) < 800;
+    const orientFresh = orientCount > 0 && (now - lastOrientAt) < 800;
+    if (motionFresh) setSensor('Sensor ativo - incline como volante', 'ok');
+    else if (orientFresh) setSensor('Sensor ativo (orientacao)', 'ok');
+    else if (!secure) setSensor('Bloqueado: abra o endereco HTTPS', 'bad');
+    else setSensor('Sem leitura ainda - toque em ATIVAR', 'warn');
+    dbgEl.textContent = 'sala=' + ROOM + ' ctx=' + (secure ? 'seguro' : 'inseguro') +
+      ' ang=' + lastAngle + ' sx=' + lastSx.toFixed(2) +
+      ' m=' + motionCount + ' o=' + orientCount;
+  }
+
+  ensureListeners();
+  keepAwake();
+
+  // Loop de controle a ~60 Hz (menor latência de envio).
+  setInterval(() => {
+    // Filtro mais rápido que o antigo (0.35 a 30 Hz): reduz o atraso do sensor.
+    sensorSmooth += (sensorTarget - sensorSmooth) * 0.5;
+    if (Math.abs(sensorSmooth) < 0.02) sensorSmooth = 0;
+    steer = sensorSmooth;
+    render();
+    sendState();
+  }, 16);
+
+  setInterval(updateDiagnostics, 250);
+  updateDiagnostics();
+  render();
+})();
+</script>
+</body>
+</html>
