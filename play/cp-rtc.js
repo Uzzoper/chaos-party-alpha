@@ -132,9 +132,9 @@
         };
         pc.createOffer()
           .then(function (offer) { return pc.setLocalDescription(offer); })
-          .then(function () { sendSignal({ kind: 'offer', sdp: pc.localDescription }); })
-          .catch(function () {});
-      } catch (e) { /* WebRTC indisponivel: segue no WS */ }
+          .then(function () { sendSignal({ kind: 'offer', sdp: pc.localDescription.sdp }); })
+          .catch(function (e) { console.warn('[CPRTC] offer falhou', e); });
+      } catch (e) { console.warn('[CPRTC] hostEnsure erro', e); }
     }
 
     // CONTROLLER responde a offer e recebe o canal.
@@ -159,9 +159,10 @@
           .then(function () { return flushIce(); })
           .then(function () { return pc.createAnswer(); })
           .then(function (ans) { return pc.setLocalDescription(ans); })
-          .then(function () { sendSignal({ kind: 'answer', sdp: pc.localDescription }); })
-          .catch(function () {});
+          .then(function () { sendSignal({ kind: 'answer', sdp: pc.localDescription.sdp }); })
+          .catch(function (e) { console.warn('[CPRTC] answer falhou', e); });
       } catch (e) {
+        console.warn('[CPRTC] controllerAnswer erro', e);
         return Promise.resolve();
       }
     }
