@@ -66,6 +66,13 @@
     'background:#141b24;color:#e6e5de;border:1px solid #2b3541;border-radius:18px;padding:16px;',
     'box-shadow:0 18px 50px rgba(0,0,0,.6);font-family:system-ui,sans-serif;display:none;}',
     '#cpPanel.open{display:block;}',
+    '#cpPanel.hero{left:auto;bottom:auto;right:26px;top:50%;transform:translateY(-50%);width:332px;padding:20px;}',
+    '#cpPanel.hero h3{font-size:21px;text-align:center;}',
+    '#cpPanel.hero #cpRoom{font-size:34px;margin:8px 0 12px;}',
+    '#cpPanel.hero #cpQr{width:190px;height:190px;}',
+    '.cp-sub{font-size:12.5px;color:#aeb7c2;text-align:center;margin:0 0 12px;}',
+    '@media (max-height:780px){#cpPanel.hero{padding:16px;}#cpPanel.hero #cpQr{width:158px;height:158px;}#cpPanel.hero #cpRoom{font-size:28px;margin:6px 0 8px;}}',
+    '@media (max-width:1180px){#cpPanel.hero{width:300px;right:14px;}#cpPanel.hero #cpQr{width:168px;height:168px;}}',
     '#cpPanel h3{margin:0 0 4px;color:#ffab38;font-size:18px;letter-spacing:1px;}',
     '#cpRoom{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;margin:6px 0 10px;',
     'font-variant-numeric:tabular-nums;color:#fff;}',
@@ -94,6 +101,7 @@
   panel.innerHTML =
     '<button id="cpClose" type="button" aria-label="Fechar">&times;</button>' +
     '<h3>CONTROLE PELO CELULAR</h3>' +
+    '<div class="cp-sub">Escaneie e use o celular como volante</div>' +
     '<div id="cpRoom"></div>' +
     '<div id="cpQr"></div>' +
     '<p id="cpUrl"></p>' +
@@ -140,14 +148,32 @@
     el.className = kind === 'ok' ? 'ok' : kind === 'bad' ? 'bad' : '';
   }
 
+  var heroTimer = null;
+  function collapseHero() {
+    if (heroTimer) { clearTimeout(heroTimer); heroTimer = null; }
+    panel.classList.remove('hero', 'open');
+  }
+  function scheduleHeroCollapse(delay) {
+    // So age no card de destaque do menu; o popup aberto pelo FAB na corrida fica.
+    if (!panel.classList.contains('hero')) return;
+    if (heroTimer) clearTimeout(heroTimer);
+    heroTimer = setTimeout(collapseHero, delay);
+  }
+
   function wireUi() {
     renderQr();
-    fab.addEventListener('click', function () { panel.classList.add('open'); });
-    panel.querySelector('#cpClose').addEventListener('click', function () { panel.classList.remove('open'); });
-    panel.querySelector('#cpToggle').addEventListener('click', function () {
-      panel.classList.toggle('open');
-      this.textContent = panel.classList.contains('open') ? 'Esconder' : 'Mostrar';
+    // No menu o QR ja aparece em destaque; o FAB reabre o popup normal durante o jogo.
+    panel.classList.add('open', 'hero');
+    fab.addEventListener('click', function () {
+      panel.classList.remove('hero');
+      panel.classList.add('open');
     });
+    panel.querySelector('#cpClose').addEventListener('click', collapseHero);
+    panel.querySelector('#cpToggle').addEventListener('click', collapseHero);
+    // Clique no canvas do Godot (botoes do menu / Jogar): recolhe o card.
+    window.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.tagName === 'CANVAS') collapseHero();
+    }, true);
     panel.querySelector('#cpCopy').addEventListener('click', function () {
       var btn = this;
       var done = function () { btn.textContent = 'Copiado!'; setTimeout(function () { btn.textContent = 'Copiar link'; }, 1400); };
@@ -206,10 +232,15 @@
       if (!window.__cpRtcOpen) {
         setStatus(hasController ? 'ok' : '', hasController ? 'Celular conectado (servidor)' : 'Aguardando celular...');
       }
+      // Pareou o celular: mostra o "conectado" e recolhe o card de menu.
+      if (hasController) scheduleHeroCollapse(3000);
     },
     onRtc: function (open) {
       window.__cpRtcOpen = !!open;
-      if (open) setStatus('ok', 'Celular conectado (direto)');
+      if (open) {
+        setStatus('ok', 'Celular conectado (direto)');
+        scheduleHeroCollapse(1800);
+      }
     },
     onIceState: function (s) {
       var el = panel.querySelector('#cpIce');
