@@ -79,7 +79,6 @@
     '#cpQr{background:#fff;border-radius:12px;padding:10px;width:200px;height:200px;margin:0 auto 10px;',
     'display:flex;align-items:center;justify-content:center;}',
     '#cpQr svg{width:100%;height:100%;display:block;}',
-    '#cpUrl{font-size:11px;color:#9aa6b2;text-align:center;word-break:break-all;margin:0 0 10px;}',
     '#cpStatus{font-size:13px;font-weight:700;text-align:center;padding:8px 10px;border-radius:999px;',
     'background:#3a2f17;color:#ffd98a;margin-bottom:10px;}',
     '#cpStatus.ok{background:#1f5a3a;color:#bff0d0;}',
@@ -104,7 +103,6 @@
     '<div class="cp-sub">Escaneie e use o celular como volante</div>' +
     '<div id="cpRoom"></div>' +
     '<div id="cpQr"></div>' +
-    '<p id="cpUrl"></p>' +
     '<div id="cpStatus">Conectando...</div>' +
     '<div id="cpIce" style="font-size:11px;color:#8fa0af;text-align:center;margin:-4px 0 8px;min-height:14px;"></div>' +
     '<div id="cpRow"><button id="cpCopy" type="button">Copiar link</button>' +
@@ -138,7 +136,6 @@
       box.innerHTML = '<div style="color:#111;font-size:12px">QR erro</div>';
     }
     panel.querySelector('#cpRoom').textContent = ROOM;
-    panel.querySelector('#cpUrl').textContent = controllerUrl();
   }
 
   function setStatus(kind, text) {
@@ -152,6 +149,7 @@
   function collapseHero() {
     if (heroTimer) { clearTimeout(heroTimer); heroTimer = null; }
     panel.classList.remove('hero', 'open');
+    if (fab) fab.style.display = '';
   }
   function scheduleHeroCollapse(delay) {
     // So age no card de destaque do menu; o popup aberto pelo FAB na corrida fica.
@@ -164,6 +162,7 @@
     renderQr();
     // No menu o QR ja aparece em destaque; o FAB reabre o popup normal durante o jogo.
     panel.classList.add('open', 'hero');
+    fab.style.display = 'none';
     fab.addEventListener('click', function () {
       panel.classList.remove('hero');
       panel.classList.add('open');

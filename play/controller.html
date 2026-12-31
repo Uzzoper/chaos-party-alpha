@@ -20,7 +20,7 @@
   #tiltBox { background:var(--panel); border:1px solid #2b3541; border-radius:12px; padding:8px 10px; display:flex; flex-direction:column; justify-content:center; gap:6px; min-height:0; overflow:hidden; }
   #tiltRow { display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .lbl { font-size:12px; color:#aeb7c2; letter-spacing:1px; font-weight:700; }
-  #tiltValue { font-size:26px; font-variant-numeric:tabular-nums; min-width:84px; text-align:center; font-weight:800; }
+  #tiltValue { display:none; }
   #tiltBarWrap { height:20px; background:#0c1016; border-radius:10px; position:relative; overflow:hidden; }
   #tiltBar { position:absolute; top:0; bottom:0; left:50%; width:6px; margin-left:-3px; background:var(--amber); border-radius:4px; }
   #tiltCenter { position:absolute; left:50%; top:2px; bottom:2px; width:2px; margin-left:-1px; background:#55606d; }
@@ -90,7 +90,7 @@
       <button id="btnThrottle" class="btn" type="button">ACELERAR</button>
     </div>
   </div>
-  <div id="hint">Mantenha esta pagina aberta. A conexao passa pelo servidor da sala; o jogo pode estar na TV ou no PC.</div>
+  <div id="hint">Mantenha esta pagina aberta. Se o jogo reiniciar, escaneie o QR novo na tela.</div>
 </div>
 <script src="cp-rtc.js"></script>
 <script>
