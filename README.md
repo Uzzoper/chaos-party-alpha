@@ -10,8 +10,9 @@ downloads servidos pelas Releases do GitHub.
 
 ## O que tem aqui
 
-- `index.html`, `style.css` e `script.js` locais; a página usa Vercel Web Analytics para métricas anônimas agregadas (sem cookies de rastreamento).
-- `assets/`: ícone, screenshots e vídeo de gameplay.
+- `src/pages/index.astro` e `src/components/`: página estática construída com Astro.
+- `public/`: `style.css`, `effects.css`, `script.js`, ícone, screenshots e vídeo de gameplay.
+- A página usa Vercel Web Analytics para métricas anônimas agregadas (sem cookies de rastreamento).
 - `play/`: build web do jogo (Godot → Web), jogável no navegador no PC e no
   celular — no celular funciona inclinando o celular ou com botões na tela.
 - **Nada do código do jogo**: o projeto Godot fica no repositório privado do jogo.
