@@ -1,4 +1,4 @@
-# Chaos Party — página pública
+# Chaos Party Racing — página pública
 
 Landing page estática do **Chaos Party** (alpha Android) no Vercel, com os
 downloads servidos pelas Releases do GitHub.
@@ -10,7 +10,7 @@ downloads servidos pelas Releases do GitHub.
 
 ## O que tem aqui
 
-- `index.html`, `style.css` e `script.js` (local, sem analytics e sem scripts de terceiros).
+- `index.html`, `style.css` e `script.js` locais; a página usa Vercel Web Analytics para métricas anônimas agregadas (sem cookies de rastreamento).
 - `assets/`: ícone, screenshots e vídeo de gameplay.
 - `play/`: build web do jogo (Godot → Web), jogável no navegador no PC e no
   celular — no celular funciona inclinando o celular ou com botões na tela.

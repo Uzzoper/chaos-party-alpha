@@ -1,0 +1,428 @@
+/* ==========================================================================
+   Chaos Party — camada de motion & interação (tarefas 2, 3 e 4)
+   Separado do style.css (identidade) para manter o motion isolado.
+   Tudo aqui é progressivo: sem JS / sem pointer fino / com reduced-motion,
+   o conteúdo continua visível e a identidade permanece.
+   ========================================================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Âncoras não ficam escondidas sob o header sticky. */
+section[id],
+h1[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ==========================================================================
+   TAREFA 2 — Reveal de entrada
+   O estado escondido só existe quando o <html> tem .js (script inline no head).
+   A propriedade independente `translate` compõe com o `transform` (skew/tilt)
+   dos cards sem brigar com a transformação deles.
+   ========================================================================== */
+
+.reveal {
+  transition:
+    opacity 0.6s ease var(--reveal-delay, 0ms),
+    translate 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js .reveal {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Stagger dos cards de diferenciais. */
+.feature-grid .feature-card:nth-child(1) { --reveal-delay: 0ms; }
+.feature-grid .feature-card:nth-child(2) { --reveal-delay: 70ms; }
+.feature-grid .feature-card:nth-child(3) { --reveal-delay: 140ms; }
+.feature-grid .feature-card:nth-child(4) { --reveal-delay: 210ms; }
+.feature-grid .feature-card:nth-child(5) { --reveal-delay: 280ms; }
+.feature-grid .feature-card:nth-child(6) { --reveal-delay: 350ms; }
+
+/* Stagger das screenshots. */
+#gameplay .shot { --reveal-delay: 0ms; }
+#gameplay .shots .shot:nth-child(1) { --reveal-delay: 110ms; }
+#gameplay .shots .shot:nth-child(2) { --reveal-delay: 200ms; }
+
+/* Stagger do FAQ. */
+.faq-list .faq-item:nth-child(1) { --reveal-delay: 0ms; }
+.faq-list .faq-item:nth-child(2) { --reveal-delay: 70ms; }
+.faq-list .faq-item:nth-child(3) { --reveal-delay: 140ms; }
+.faq-list .faq-item:nth-child(4) { --reveal-delay: 210ms; }
+
+/* ==========================================================================
+   TAREFA 2 — Tilt 3D + glare dos feature cards
+   ========================================================================== */
+
+.feature-grid .feature-card {
+  overflow: hidden; /* recorta o glare no raio do card */
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    opacity 0.55s ease var(--reveal-delay, 0ms),
+    translate 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+/* Enquanto o cursor move, o tilt segue direto (sem lag de transição). */
+.feature-grid .feature-card.is-tilting {
+  transition:
+    box-shadow 0.15s ease,
+    opacity 0.55s ease var(--reveal-delay, 0ms),
+    translate 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.feature-grid .feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.17),
+    rgba(255, 255, 255, 0.05) 38%,
+    transparent 62%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.feature-grid .feature-card.is-tilting::after,
+.feature-grid .feature-card:focus-visible::after {
+  opacity: 1;
+}
+
+@media (pointer: fine) {
+  .feature-grid .feature-card:hover {
+    box-shadow: 9px 9px 0 var(--red);
+  }
+
+  .feature-grid .feature-card:nth-child(2n):hover {
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+}
+
+/* Feedback físico de "afundar" ao pressionar (mouse ou toque). */
+.feature-grid .feature-card:active {
+  --press: 0.975;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.feature-grid .feature-card:nth-child(2n):active {
+  box-shadow: 2px 2px 0 var(--red);
+}
+
+/* ==========================================================================
+   TAREFA 3 — Fundo parallax reativo
+   Camada fixa atrás de todo o conteúdo (z-index -1, como o body::before).
+   Os fatores de profundidade entram via [data-parallax-depth] -> --d (JS).
+   ========================================================================== */
+
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --pointer-range: 58px;
+  --scroll-factor: 0.05;
+}
+
+.bg-layer {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--d, 0) * var(--pointer-range)),
+    calc(var(--my, 0) * var(--d, 0) * var(--pointer-range)
+      - var(--scroll, 0px) * var(--d, 0) * var(--scroll-factor)),
+    0
+  ) rotate(var(--rot, 0deg));
+}
+
+.bg-blob {
+  border-radius: 50%;
+}
+
+.bg-blob-accent {
+  width: 46vmax;
+  height: 46vmax;
+  left: -17vmax;
+  top: -15vmax;
+  background: radial-gradient(circle at center, rgba(255, 171, 56, 0.14), rgba(255, 171, 56, 0) 62%);
+}
+
+.bg-blob-blue {
+  width: 42vmax;
+  height: 42vmax;
+  right: -16vmax;
+  top: 4vh;
+  background: radial-gradient(circle at center, rgba(89, 170, 242, 0.15), rgba(89, 170, 242, 0) 62%);
+}
+
+.bg-blob-red {
+  width: 40vmax;
+  height: 40vmax;
+  left: 26vw;
+  bottom: -22vmax;
+  background: radial-gradient(circle at center, rgba(255, 82, 82, 0.11), rgba(255, 82, 82, 0) 60%);
+}
+
+.bg-streak {
+  width: clamp(120px, 15vw, 230px);
+  height: 7px;
+  border-radius: 999px;
+  --rot: -22deg;
+}
+
+.bg-streak-1 {
+  top: 20vh;
+  left: 5vw;
+  background: linear-gradient(90deg, transparent, rgba(255, 171, 56, 0.55));
+}
+
+.bg-streak-2 {
+  top: 44vh;
+  right: 7vw;
+  width: clamp(150px, 19vw, 280px);
+  background: linear-gradient(90deg, rgba(89, 170, 242, 0.55), transparent);
+}
+
+.bg-streak-3 {
+  top: 66vh;
+  left: 9vw;
+  width: clamp(90px, 11vw, 170px);
+  background: linear-gradient(90deg, transparent, rgba(255, 82, 82, 0.5));
+}
+
+.bg-streak-4 {
+  top: 84vh;
+  right: 12vw;
+  width: clamp(110px, 13vw, 200px);
+  background: linear-gradient(90deg, rgba(247, 245, 232, 0.32), transparent);
+}
+
+/* As speed lines do body mantêm duração fixa (mudar animation-duration
+   em runtime reinicia a animação e causa "piscada"/salto visual). */
+
+/* ==========================================================================
+   TAREFA 4 — Easter egg: pista em oito (canvas)
+   ========================================================================== */
+
+.track-egg {
+  margin: clamp(1.75rem, 4.5vw, 2.75rem) 0;
+  overflow: clip;
+}
+
+.track-egg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.track-egg-label {
+  margin: 0;
+  color: var(--accent);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.track-egg-tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.track-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: rgba(17, 22, 29, 0.6);
+  color: var(--muted);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.track-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.6);
+  animation: track-pulse 1.6s ease-out infinite;
+}
+
+@keyframes track-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(255, 82, 82, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 82, 82, 0); }
+}
+
+.track-mini-btn {
+  padding: 0.42rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: inherit;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.track-mini-btn:hover {
+  background: var(--paper);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+.track-mini-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.track-egg-hint {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.track-shell {
+  border: 3px solid var(--paper);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(89, 170, 242, 0.09), transparent 62%),
+    var(--ink);
+  box-shadow: var(--shadow-accent);
+  overflow: hidden;
+  transform: skewX(-1.5deg);
+}
+
+.track-frame {
+  position: relative;
+  height: clamp(150px, 24vw, 230px);
+  transform: skewX(1.5deg); /* contra-skew: canvas e ponteiro ficam retos */
+}
+
+#track-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.track-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.track-shell.is-live .track-fallback {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  section[id],
+  h1[id] {
+    scroll-margin-top: 16px;
+  }
+
+  .bg-fx {
+    --pointer-range: 34px;
+    --scroll-factor: 0.025;
+  }
+}
+
+@media (max-width: 560px) {
+  .bg-streak-3,
+  .bg-streak-4 {
+    display: none;
+  }
+
+  .track-egg-bar {
+    align-items: flex-start;
+  }
+
+  .track-egg-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .track-mini-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion — revela tudo e congela qualquer parallax/loop.
+   O reset de .reveal é obrigatório: o bloco global do style.css só zera
+   duração de transição, não opacidade/transform.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+  }
+
+  /* Preserva o skew de identidade dos cards (o tilt 3D fica desligado no JS). */
+  .feature-card.reveal,
+  .feature-grid .feature-card {
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg)
+      skewX(var(--card-skew, -2deg)) scale(1) !important;
+  }
+
+  .track-dot {
+    animation: none;
+  }
+
+  .bg-layer {
+    will-change: auto;
+  }
+}
+
+/* Failsafe do script inline do <head>: se o módulo motion não iniciar,
+   o conteúdo revelado não pode ficar escondido. */
+.motion-failsafe .reveal {
+  opacity: 1 !important;
+  translate: none !important;
+}
