@@ -1,0 +1,20 @@
+{
+  "name": "chaos-party-lp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chaos Party Racing landing page — Astro static migration experiment.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:deploy": "astro build && rm -rf dist/play && cp -r play dist/play"
+  },
+  "dependencies": {
+    "astro": "^7.5.8"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

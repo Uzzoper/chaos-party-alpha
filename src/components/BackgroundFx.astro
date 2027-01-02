@@ -1,0 +1,17 @@
+---
+// Camada fixa e decorativa de fundo.
+// Fica atrás do conteúdo (z-index: -1), não recebe ponteiros e não cria
+// overflow horizontal (o container tem overflow: hidden).
+// O movimento vem de CSS vars (--mx/--my/--scroll/--d) atualizadas pelo
+// script motion na página.
+---
+
+<div class="bg-fx" data-bg-fx aria-hidden="true">
+  <span class="bg-layer bg-blob bg-blob-accent" data-parallax-depth="0.35"></span>
+  <span class="bg-layer bg-blob bg-blob-blue" data-parallax-depth="0.55"></span>
+  <span class="bg-layer bg-blob bg-blob-red" data-parallax-depth="0.22"></span>
+  <span class="bg-layer bg-streak bg-streak-1" data-parallax-depth="0.9"></span>
+  <span class="bg-layer bg-streak bg-streak-2" data-parallax-depth="1.25"></span>
+  <span class="bg-layer bg-streak bg-streak-3" data-parallax-depth="0.7"></span>
+  <span class="bg-layer bg-streak bg-streak-4" data-parallax-depth="1.05"></span>
+</div>

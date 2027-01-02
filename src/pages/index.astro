@@ -1,0 +1,681 @@
+---
+import BackgroundFx from "../components/BackgroundFx.astro";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Corrida arcade 3D com caos, drift e pista acelerada. Jogue no navegador ou baixe a alpha para Android, Windows e Linux.">
+  <meta name="theme-color" content="#11161d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Chaos Party Racing">
+  <meta property="og:title" content="Chaos Party Racing — corrida arcade com caos">
+  <meta property="og:description" content="Nenhuma corrida sai como planejado. Jogue no navegador ou baixe a alpha para Android, Windows e Linux.">
+  <meta property="og:url" content="https://chaospartyalpha.vercel.app/">
+  <meta property="og:image" content="https://chaospartyalpha.vercel.app/assets/screenshots/gameplay-1.webp">
+  <meta property="og:image:alt" content="Karts correndo na pista de Chaos Party Racing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chaos Party Racing — corrida arcade com caos">
+  <meta name="twitter:description" content="Jogue no navegador ou baixe a alpha. Drift, caos e 10 karts na pista.">
+  <meta name="twitter:image" content="https://chaospartyalpha.vercel.app/assets/screenshots/gameplay-1.webp">
+  <title>Chaos Party Racing — Alpha · Jogue no navegador</title>
+  <script is:inline>
+    // Estado de JS ativo para o sistema de reveal (CSS só esconde com .js).
+    document.documentElement.classList.add("js");
+    // Failsafe: se o módulo motion não iniciar, o conteúdo não pode ficar oculto.
+    window.setTimeout(function () {
+      var root = document.documentElement;
+      if (!root.classList.contains("motion-ready")) {
+        root.classList.add("motion-failsafe");
+        var hidden = document.querySelectorAll(".reveal:not(.is-visible)");
+        for (var i = 0; i < hidden.length; i++) hidden[i].classList.add("is-visible");
+      }
+    }, 2600);
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/effects.css">
+  <link rel="icon" href="/assets/icon.png">
+</head>
+<body>
+  <BackgroundFx />
+
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="Chaos Party Racing — início">
+      <img class="brand-icon" src="/assets/icon.png" alt="" width="44" height="44">
+      <span>CHAOS PARTY RACING</span>
+    </a>
+    <nav class="site-nav" aria-label="Seções">
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#como-instalar">Como instalar</a>
+      <a href="#relatar-erros">Relatar erros</a>
+      <a href="#creditos">Créditos</a>
+      <a href="#termos">Termos & Condições</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Chaos Party Racing</p>
+        <p class="badge">Alpha · Web, Android e PC</p>
+        <h1 id="hero-title">CHAOS PARTY RACING</h1>
+        <p class="tagline">Nenhuma corrida sai como planejado.</p>
+        <p class="lead">Corrida 3D arcade com caos, drift e pista acelerada. A alpha já está disponível.</p>
+        <a class="cta hero-play-cta" href="/play/">Jogar no navegador</a>
+        <p class="cta-note hero-play-note">Sem instalar · PC e celular</p>
+        <p class="hero-trust" aria-label="Grátis, sem conta, roda no navegador">
+          <span>Grátis</span><span class="hero-trust-dot" aria-hidden="true">·</span><span>Sem conta</span><span class="hero-trust-dot" aria-hidden="true">·</span><span>Roda no navegador</span><span class="hero-trust-dot" aria-hidden="true">·</span><span data-release-version>Alpha</span>
+        </p>
+        <p class="cta-note hero-download-label">Ou baixe a alpha:</p>
+        <div class="cta-group" data-download-group>
+          <a class="cta cta-secondary" data-platform-download="android" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Baixar para Android</a>
+          <a class="cta cta-secondary" data-platform-download="windows" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Baixar para Windows</a>
+          <a class="cta cta-secondary" data-platform-download="linux" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Baixar para Linux</a>
+        </div>
+        <button type="button" class="other-systems-toggle" data-other-systems-toggle hidden>Outro sistema ▾</button>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="speed-line speed-line-a"></span>
+        <span class="speed-line speed-line-b"></span>
+        <span class="speed-line speed-line-c"></span>
+        <div class="hero-shot">
+          <img class="hero-shot-img" src="/assets/screenshots/gameplay-1.webp" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async">
+          <div class="hero-shot-badge">
+            <img class="hero-shot-icon" src="/assets/icon.png" alt="" width="52" height="52">
+            <span class="art-label">10 karts · 3 voltas · Drift</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checkered checkered-wide" aria-hidden="true"></div>
+
+    <section id="gameplay" class="section panel" aria-labelledby="gameplay-title">
+      <p class="section-kicker">Gameplay</p>
+      <h2 id="gameplay-title" class="section-title">Corrida de verdade.</h2>
+      <div class="play-now-card reveal">
+        <div class="play-now-copy">
+          <p class="play-now-kicker">// jogue agora</p>
+          <p class="play-now-title">Sente o caos na pista.</p>
+          <p class="play-now-text">Roda direto no navegador, no PC ou no celular. Sem instalar nada.</p>
+        </div>
+        <a class="cta play-now-cta" href="/play/">Jogar no navegador</a>
+      </div>
+      <figure class="shot reveal">
+        <video class="gameplay-video" controls loop playsinline preload="metadata" poster="/assets/videos/trailer-poster.webp" width="1920" height="1080">
+          <source src="/assets/videos/trailer.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5. <a href="/assets/videos/trailer.mp4">Baixe o clipe</a>.
+        </video>
+        <figcaption>Trailer da alpha: 10 karts na pista em oito.</figcaption>
+      </figure>
+      <div class="shots">
+        <figure class="shot reveal">
+          <img src="/assets/screenshots/gameplay-1.webp" alt="Largada da corrida com os karts acelerando" loading="lazy" width="1920" height="1080">
+          <figcaption>Largada: os karts saem acelerando.</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img src="/assets/screenshots/gameplay-2.webp" alt="Painel de chegada com o resultado da corrida" loading="lazy" width="1920" height="1080">
+          <figcaption>Painel de chegada com o resultado.</figcaption>
+        </figure>
+      </div>
+      <div class="alpha-strip reveal" aria-label="Status da alpha">
+        <p class="alpha-strip-label"><span class="alpha-strip-dot" aria-hidden="true"></span><span data-release-version>Alpha</span> ativa</p>
+        <p class="alpha-strip-text">Atualizações frequentes: controles no celular, câmera de pista e ajustes de corrida.</p>
+        <a class="alpha-strip-link" href="#novidades">Ver novidades</a>
+      </div>
+    </section>
+
+    <section id="novidades" class="section panel" aria-labelledby="novidades-title">
+      <p class="section-kicker">Novidades</p>
+      <h2 id="novidades-title" class="section-title">O que mudou na alpha.</h2>
+      <div class="releases-list">
+        <article class="release-card reveal">
+          <div class="release-head">
+            <p class="release-meta"><span class="release-tag">v0.11-alpha</span><span class="release-date">1 jan. 2027</span></p>
+            <h3 class="release-title">Alpha 0.11</h3>
+          </div>
+          <div class="release-body">
+            <ul class="release-points">
+              <li>Controle pelo celular na rede local mais estável (conexões antigas ignoradas e leitura do sensor mais firme).</li>
+              <li>Correção do zoom acidental por toque duplo no controle mobile.</li>
+              <li>Build web atualizada com melhorias de desempenho e controle.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release-card reveal">
+          <div class="release-head">
+            <p class="release-meta"><span class="release-tag">v0.10-alpha</span><span class="release-date">30 dez. 2026</span></p>
+            <h3 class="release-title">Alpha 0.10</h3>
+          </div>
+          <div class="release-body">
+            <ul class="release-points">
+              <li>Celular como volante no PC: escaneie o QR, aceite o certificado local e incline para dirigir.</li>
+              <li>Botões de acelerar, frear, drift e pausa na tela do celular.</li>
+              <li>Tudo na rede Wi-Fi local, sem serviço externo.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release-card reveal">
+          <div class="release-head">
+            <p class="release-meta"><span class="release-tag">v0.9-alpha</span><span class="release-date">29 dez. 2026</span></p>
+            <h3 class="release-title">Alpha 0.9</h3>
+          </div>
+          <div class="release-body">
+            <ul class="release-points">
+              <li>Correção de z-fighting nas listras do muro na pista em oito.</li>
+              <li>Polimento de desempenho e cenário (sombras, céu e ambiente).</li>
+              <li>Opção tilt/botões escondida no desktop.</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="releases-more-wrap">
+          <button type="button" class="releases-toggle" data-releases-toggle aria-expanded="false" aria-controls="releases-older">Ver todas (6)</button>
+        </div>
+
+        <div id="releases-older" class="releases-older is-hidden-release" aria-hidden="true">
+          <article class="release-card reveal is-visible">
+            <div class="release-head">
+              <p class="release-meta"><span class="release-tag">v0.8-alpha</span><span class="release-date">27 dez. 2026</span></p>
+              <h3 class="release-title">Alpha 0.8</h3>
+            </div>
+            <div class="release-body">
+              <ul class="release-points">
+                <li>Atributos reais por kart (velocidade, aceleração, controle, curva, drift, peso e boost) com barras na garagem.</li>
+                <li>Galinha no modo caos: atravessa a pista, reage ao impacto e sai voando.</li>
+                <li>Melhorias de UI/controles e polimento visual da pista, kart e câmera.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release-card reveal is-visible">
+            <div class="release-head">
+              <p class="release-meta"><span class="release-tag">v0.7-alpha</span><span class="release-date">27 dez. 2026</span></p>
+              <h3 class="release-title">Alpha 0.7</h3>
+            </div>
+            <div class="release-body">
+              <ul class="release-points">
+                <li>Ritmo dos rivais mais justo (IA com velocidade e aceleração ajustadas).</li>
+                <li>Feedback de impacto: faíscas, flash, tremida de câmera/FOV e luz de freio.</li>
+                <li>Mais detalhes visuais nos karts (asas, entradas de ar e escapamento).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release-card reveal is-visible">
+            <div class="release-head">
+              <p class="release-meta"><span class="release-tag">v0.6-alpha</span><span class="release-date">24 dez. 2026</span></p>
+              <h3 class="release-title">Alpha 0.6</h3>
+            </div>
+            <div class="release-body">
+              <ul class="release-points">
+                <li>Decalques no capacete e remoção do disco de cor em runtime.</li>
+                <li>Texto do menu mais nítido no desktop.</li>
+                <li>Mais detalhes na pintura/carroceria (listras, números, difusor e entradas laterais).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="releases-more"><a href="https://github.com/Uzzoper/chaos-party-alpha/releases" target="_blank" rel="noopener noreferrer">Ver todas as releases no GitHub</a></p>
+    </section>
+
+    <section id="diferenciais" class="section" aria-labelledby="diferenciais-title">
+      <p class="section-kicker">Diferenciais</p>
+      <h2 id="diferenciais-title" class="section-title">Caos com regras claras.</h2>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-tag">10 karts</span>
+          <h3>10 karts</h3>
+          <p>Escolhas variadas para mudar ritmo, peso e traçado sem sair da arcade.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">3 voltas</span>
+          <h3>3 voltas</h3>
+          <p>Corridas curtas, rápidas e fáceis de repetir quando a pista cobra vingança.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">caos</span>
+          <h3>caos</h3>
+          <p>Eventos inesperados no traçado para que nenhuma corrida saia como planejado.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">pista</span>
+          <h3>pista</h3>
+          <p>Pista própria, leitura clara e desafios feitos para mobile.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">Drift</span>
+          <h3>Drift</h3>
+          <p>Derrapagem controlada para cortar curvas, recuperar tempo e assumir risco.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">mobile</span>
+          <h3>mobile</h3>
+          <p>Foco em Android e controles pensados para tela sensível ao toque.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="checkered checkered-wide" aria-hidden="true"></div>
+
+    <section id="download" class="section panel download-panel reveal" aria-labelledby="download-title">
+      <p class="section-kicker">Download</p>
+      <h2 id="download-title" class="section-title">Baixe a alpha.</h2>
+      <p>Downloads diretos da Release mais recente no GitHub. No Android, instale por cima: atualizações mantêm a assinatura.</p>
+      <div class="cta-group" data-download-group>
+        <a class="cta" data-platform-download="android" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party.apk">Android (APK)</a>
+        <a class="cta cta-secondary" data-platform-download="windows" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-windows-x86_64.zip">Windows (zip)</a>
+        <a class="cta cta-secondary" data-platform-download="linux" href="https://github.com/Uzzoper/chaos-party-alpha/releases/latest/download/chaos-party-linux-x86_64.zip">Linux (zip)</a>
+      </div>
+      <button type="button" class="other-systems-toggle" data-other-systems-toggle hidden>Outro sistema ▾</button>
+      <p class="download-meta" id="download-meta" data-repo="Uzzoper/chaos-party-alpha" data-asset="chaos-party.apk">Alpha · Web, Android e PC</p>
+      <p class="cta-note">PC: baixe o zip, extraia e rode o executável.</p>
+      <a class="cta cta-secondary" href="/play/">Jogar no navegador</a>
+      <p class="cta-note">Experimental · PC e celular</p>
+      <p class="terms-agreement"><strong>Ao baixar você concorda</strong> com os <a href="#termos">Termos &amp; Condições</a>.</p>
+    </section>
+
+    <section id="como-instalar" class="section panel reveal" aria-labelledby="como-instalar-title">
+      <p class="section-kicker">Como instalar</p>
+      <h2 id="como-instalar-title" class="section-title">Como instalar.</h2>
+
+      <div class="install-grid">
+        <div class="install-block">
+          <h3 class="install-platform">Android (APK)</h3>
+          <ol class="steps">
+            <li>Baixe o <strong>APK</strong> pelo botão de download.</li>
+            <li>Se o Android pedir, permita instalar apps de <strong>fontes desconhecidas</strong> para o navegador/app usado no download (o nome da tela varia por aparelho).</li>
+            <li>Abra o arquivo baixado e toque em <strong>Instalar</strong>. O aviso de app fora da Play Store é normal nesta alpha.</li>
+            <li>Para atualizar, instale o novo APK por cima — a assinatura se mantém.</li>
+          </ol>
+        </div>
+
+        <div class="install-block">
+          <h3 class="install-platform">PC (Windows / Linux)</h3>
+          <ol class="steps">
+            <li>Baixe o <strong>.zip</strong> da sua plataforma.</li>
+            <li>Extraia o arquivo para uma pasta (clique direito → “Extrair aqui”).</li>
+            <li>Abra a pasta extraída e rode o executável do <strong>Chaos Party Racing</strong>.</li>
+            <li>No Linux, se precisar, marque o arquivo como executável antes de abrir.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="cta-note">Dica: no PC/celular você também pode <a href="/play/">jogar no navegador</a> sem instalar nada.</p>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <p class="section-kicker">FAQ</p>
+      <h2 id="faq-title" class="section-title">Perguntas rápidas.</h2>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Tem para iPhone (iOS)?</summary>
+          <p>Não tem app para iOS por enquanto, mas dá para jogar no navegador pelo iPhone. O download para instalar está disponível para Android e PC (Windows/Linux).</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Já dá para baixar?</summary>
+          <p>Sim. Tem APK para Android e versões para Windows e Linux (além da versão web experimental).</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Preciso permitir fontes desconhecidas?</summary>
+          <p>Sim. A alpha é distribuída como APK fora da Play Store. Veja <a href="#como-instalar">Como instalar</a>.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Como relatar erros ou ajudar no desenvolvimento?</summary>
+          <p>Mande e-mail para <a href="mailto:juanperuzzo.dev@gmail.com">juanperuzzo.dev@gmail.com</a> contando o que aconteceu, de preferência com print, modelo do aparelho, versão do Android e o <code>FPS</code> do canto da tela se estiver baixo. Sugestões de ideias também são bem-vindas pelo mesmo endereço.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="relatar-erros" class="section panel reveal" aria-labelledby="relatar-erros-title">
+      <p class="section-kicker">Relatar erros</p>
+      <h2 id="relatar-erros-title" class="section-title">Ajuda técnica sem ruído.</h2>
+      <p>Mande e-mail para <a href="mailto:juanperuzzo.dev@gmail.com">juanperuzzo.dev@gmail.com</a> com modelo do aparelho, Android e o que aconteceu. Se puder, inclua um print e se viu <code>FPS</code> baixo no canto.</p>
+    </section>
+
+    <section id="creditos" class="section panel reveal" aria-labelledby="creditos-title">
+      <p class="section-kicker">Créditos</p>
+      <h2 id="creditos-title" class="section-title">Quem constrói o caos.</h2>
+      <ul class="credits-list">
+        <li>Modelos 3D: <strong>Kenney</strong> (kenney.nl), licença <strong>CC0</strong> (Car Kit + Nature Kit).</li>
+        <li>Motor: <strong>Godot Engine</strong> (godotengine.org), licença <strong>MIT</strong>; aviso de copyright/licença preservado e visível no jogo (tela Créditos → Licenças).</li>
+        <li>Música: <strong>Happy Adventure (Loop)</strong>, TinyWorlds, <strong>CC0</strong>.</li>
+        <li>Jogo: Criado por Juan Peruzzo.</li>
+      </ul>
+    </section>
+
+    <section id="termos" class="section panel terms-panel" aria-labelledby="termos-title">
+      <p class="section-kicker">Termos &amp; Condições</p>
+      <h2 id="termos-title" class="section-title terms-title">Termos &amp; Condições — Chaos Party Racing Alpha</h2>
+      <p class="terms-updated"><strong>Última atualização: 2 de janeiro de 2027</strong></p>
+      <p class="terms-intro"><strong>Não é aconselhamento jurídico.</strong> Estes termos explicam, em linguagem clara, as condições de uso do Chaos Party Racing. Eles não substituem a lei, a política de privacidade de plataformas como Android ou GitHub, nem consulta jurídica quando você precisar dela.</p>
+      <p class="terms-agreement"><strong>Ao baixar você concorda</strong> com estes Termos &amp; Condições.</p>
+
+      <div class="terms-blocks">
+        <article class="terms-block">
+          <h3>1. Beta/alpha, como está e sem garantia</h3>
+          <p>Chaos Party Racing está em <strong>beta/alpha</strong>. Pode conter bugs, falhas, travamentos, erros de áudio, controles imperfeitos, problemas de compatibilidade ou comportamento inesperado.</p>
+          <p>O conteúdo, os recursos, as pistas, os karts, a música, as mensagens e o próprio app podem ser <strong>alterados sem aviso</strong>, adicionados, removidos ou interrompidos. A versão que você tem pode não ser igual à versão mais recente.</p>
+          <p>O app e a página são fornecidos <strong>como está</strong>, <strong>sem garantia</strong>, na medida permitida por lei. Não prometemos que tudo funcionará sempre, que não haverá erros ou que seus dados serão preservados.</p>
+          <p>A página oferece o APK pela <strong>Release pública</strong> no GitHub. Nada aqui garante suporte, disponibilidade contínua ou atualizações.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>2. Concordância</h3>
+          <p>Baixar, instalar ou usar o Chaos Party Racing significa que você <strong>concorda com estes Termos &amp; Condições</strong>. <strong>Ao baixar você concorda</strong>; se não concorda, não use.</p>
+          <p><strong>Se não concorda, não use.</strong></p>
+          <p><strong>Download:</strong> <strong>Ao baixar e instalar o Chaos Party Racing, você declara que leu e concorda com os Termos &amp; Condições.</strong></p>
+        </article>
+
+        <article class="terms-block">
+          <h3>3. Software gratuito</h3>
+          <p>O Chaos Party Racing é <strong>software gratuito</strong>: <strong>não há cobrança</strong> por usar esta versão. Nada da página concede direito a suporte, atendimento, manutenção, correção de bugs, novidades ou continuidade do projeto. Qualquer ajuda ou resposta por e-mail é voluntária, sem garantia de prazo ou resultado.</p>
+          <p>O <strong>aplicativo é distribuído por fora da Play Store</strong>. Ele é feito para <strong>Android</strong>; não prometemos versão para iOS ou outras plataformas.</p>
+          <p><strong>Não fazemos download automático.</strong> Você só instala se escolher baixar e instalar o APK público. Para instalar apps fora da Play Store, o Android pode pedir permissão de <strong>fontes desconhecidas</strong>; habilite apenas para a origem em que você confia.</p>
+          <p><strong>Não instale sem confiar</strong> na origem, no arquivo, no site e no contato. Não instale arquivos de terceiros só porque dizem ser Chaos Party Racing. <strong>Mantenha backup</strong> dos seus dados e, quando possível, dos arquivos que você queira guardar.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>4. Uso permitido</h3>
+          <p>Você pode usar o app para <strong>uso pessoal/privado no celular</strong>, nos limites da licença aplicável e da lei.</p>
+          <p>Não é permitido:</p>
+          <ul>
+            <li><strong>não alterar o APK</strong>, modificar o pacote, injetar código, remover avisos ou contornar proteções;</li>
+            <li><strong>não vender</strong> o app, a alpha, o APK, acesso ao app ou obras derivadas;</li>
+            <li><strong>não redistribuir</strong> o app, o APK, arquivos do pacote ou versões modificadas sem permissão;</li>
+            <li><strong>não fingir autoria</strong>, dizer que você criou o Chaos Party Racing, usar marcas/identidade do projeto para enganar ou publicar versão como se fosse oficial;</li>
+            <li><strong>não usar para violar lei</strong>, direitos de terceiros, regras da plataforma ou estes termos;</li>
+            <li><strong>não atacar</strong> pessoas, sistemas, redes, serviços, contas ou dispositivos, nem usar o app para fraude, assédio, violação de privacidade, distribuição de malware ou qualquer finalidade ilícita.</li>
+          </ul>
+          <p>Se uma permissão adicional for necessária, peça por escrito ao contato abaixo. Nada nestes termos reduz direitos que a lei aplicável garante a você.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>5. Propriedade</h3>
+          <p>O Chaos Party Racing, seu nome, código, arte, marca, página e demais partes não listadas como licenciadas pertencem ao respectivo criador/licenciado. Jogo criado por <strong>Juan Peruzzo</strong>.</p>
+          <p>As licenças de terceiros são mantidas (<strong>licenças mantidas</strong>), incluindo avisos e arquivos de licença. Em especial:</p>
+          <ul>
+            <li><strong>kart Kenney CC0</strong>; modelos 3D da <strong>Kenney</strong>, incluindo kart, com licença <strong>CC0</strong> quando indicado; avisos e arquivos de licença devem ser preservados;</li>
+            <li><strong>Godot Engine / Godot</strong>, com licença <strong>MIT</strong>; o aviso de copyright/licença permanece visível e não pode ser removido;</li>
+            <li><strong>música</strong>, incluindo <strong>Happy Adventure (Loop)</strong>, TinyWorlds, <strong>CC0</strong> quando indicado, e demais avisos de autoria/licença preservados;</li>
+            <li>outros assets, fontes, sons, imagens e bibliotecas permanecem sob suas próprias licenças.</li>
+          </ul>
+          <p><strong>Nada te transfere direitos</strong> sobre o app, o APK, o código, os assets, as marcas ou as licenças. <strong>Saídas criadas por você são suas</strong> — por exemplo, prints, gravações ou outras criações suas —, mas isso não transfere direitos sobre o Chaos Party Racing nem sobre assets de terceiros. <strong>Respeita assets</strong>: mantenha autoria, avisos, licenças e restrições das obras usadas dentro ou fora do app.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>6. Responsabilidade</h3>
+          <p><strong>Não garantimos</strong> funcionamento contínuo, segurança absoluta, ausência de falhas, compatibilidade com todo aparelho, preservação de dados, backup, restauração, música/áudio perfeito ou resultado específico.</p>
+          <p>Na medida permitida por lei, <strong>não responsáveis por perda/dano</strong>, incluindo perda de dados, perda de tempo, problemas no aparelho, interrupção, incompatibilidade, falha de instalação, cobranças feitas por terceiros, conexão, consumo de bateria/memória ou qualquer uso feito por você ou por terceiros. <strong>Uso por conta e risco.</strong></p>
+          <p>Este texto <strong>não exclui responsabilidade por dolo/negligência nem por direitos garantidos por lei</strong>. Nada aqui exclui responsabilidade obrigatória, responsabilidade que a lei não permite excluir, direitos garantidos ao consumidor, nem limites legais aplicáveis. Quando a lei não permitir excluir garantia, responsabilidade ou direito, prevalece o que a lei exige.</p>
+          <p><strong>Não usar onde perigo.</strong> Não use o app em situações que exijam atenção total, segurança, supervisão, permissão, acessibilidade ou cumprimento de regras; não use para dirigir, operar máquinas, cuidar de pessoas, segurança, emergências ou qualquer atividade onde um erro possa causar dano. Você é responsável por escolher um uso seguro.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>7. Android/mobile</h3>
+          <p><strong>Precisa Android.</strong> O app depende de versão, modelo, fabricante, sistema, armazenamento, memória, bateria, áudio, tela, sensores e configurações do dispositivo. <strong>Não multiplayer</strong> nesta fase.</p>
+          <p>Para usar, mantenha bateria, armazenamento e compatibilidade adequados. O app pode usar <strong>bateria/memória</strong>; feche apps pesados, libere espaço e evite uso prolongado se o aparelho esquentar. <strong>Mantém sistema</strong> atualizado, com Android suportado, segurança do sistema e configurações do aparelho em dia.</p>
+          <p><strong>Música áudio</strong> e som podem depender do aparelho, volume, silencioso, fones, Bluetooth, permissões e versão do Android. Não garantimos som, volume, música, pausa automática ou compatibilidade de áudio em todos os dispositivos.</p>
+          <p>Você <strong>pode desinstalar</strong> o app a qualquer momento pelo Android. Ao remover, <strong>remove backup</strong>, cache, dados do app e arquivos salvos se não quiser guardar nada; ao instalar novamente, restaure somente backup confiável. <strong>Não responsáveis por incompatibilidade</strong>, perda de dados, falha de instalação/desinstalação, falha de backup ou comportamento de apps/sistema de terceiros.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>8. Dados</h3>
+          <p>O Chaos Party Racing não exige conta. <strong>Sem conta</strong> e sem login obrigatório. A página usa <strong>Vercel Web Analytics</strong> para métricas anônimas e agregadas de acesso e cliques (por exemplo, abrir o jogo ou baixar), <strong>sem cookies de rastreamento</strong> e sem perfil individual. O <code>script.js</code> é local e cuida da interface; o script de medição é servido pela própria Vercel no domínio do site. Não vendemos dados.</p>
+          <p>No app, <strong>kart/dificuldade/settings.cfg no dispositivo</strong>: kart e dificuldade são salvos no aparelho em <code>settings.cfg</code>. Esses dados ficam no seu aparelho; não enviamos esses dados para nós. <strong>Mantenha backup</strong> se quiser preservar preferências; <strong>não garantimos backup</strong>, restauração, sincronização ou preservação após atualizar, reinstalar, remover ou trocar de aparelho.</p>
+          <p><strong>E-mail só se usar</strong>: nada é enviado por nós para você por e-mail automaticamente; você só nos contata se escrever para <a href="mailto:juanperuzzo.dev@gmail.com">juanperuzzo.dev@gmail.com</a>. O que você incluir em mensagem, print ou anexo é o que você escolher enviar; seu provedor de e-mail tem seus próprios termos.</p>
+          <p><strong>Vercel hospeda o site e o GitHub hospeda os releases</strong>: o site é hospedado na Vercel, e o APK e os arquivos para PC são distribuídos por uma Release pública no GitHub. Usar o site pode envolver termos, logs e privacidade da Vercel; baixar pelo GitHub pode envolver termos, logs e privacidade da plataforma GitHub. Isso não é controlado por estes termos. Não garantimos disponibilidade, integridade, backup ou retenção feitos por Vercel, GitHub ou outro provedor.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>9. Alterações</h3>
+          <p>Estes Termos &amp; Condições <strong>podem mudar</strong>. O conteúdo do app, a página, a distribuição, os assets, a música e os recursos também podem mudar sem aviso. <strong>Não é obrigado avisar</strong> previamente.</p>
+          <p>A versão atual é a publicada nesta página em <code>#termos</code>, com a data <strong>Última atualização</strong>. Uso continuado após alteração <strong>continua válido</strong> na medida permitida por lei; quem não concordar deve parar de usar. A regra é: <strong>não desabilita direitos</strong> garantidos por lei, não renunciar a direitos que você tenha e não impedir reclamar responsabilidade quando a lei exigir.</p>
+        </article>
+
+        <article class="terms-block">
+          <h3>10. Contato</h3>
+          <p>Dúvidas, permissão para uso, avisos de licença, correções ou remoção de conteúdo: <a href="mailto:juanperuzzo.dev@gmail.com">juanperuzzo.dev@gmail.com</a>.</p>
+          <p>Pedidos por e-mail não garantem resposta nem direito a suporte. Para denunciar bugs, inclua modelo do aparelho, versão do Android, versão do app se souber, o que aconteceu e, se puder, print.</p>
+        </article>
+      </div>
+
+      <p class="terms-meta"><strong>Não é aconselhamento jurídico.</strong> Todo o conteúdo dos Termos &amp; Condições está inline nesta página em <code>#termos</code>; não há arquivo separado nem Release. Contato: <a href="mailto:juanperuzzo.dev@gmail.com">juanperuzzo.dev@gmail.com</a>.</p>
+    </section>
+
+  </main>
+
+  <aside class="sticky-play" data-sticky-play aria-label="Acesso rápido para jogar" aria-hidden="true" inert>
+    <p class="sticky-play-copy"><strong>CHAOS PARTY RACING</strong><span class="sticky-play-sub">Sem instalar · PC e celular</span></p>
+    <a class="cta sticky-play-cta" href="/play/" tabindex="-1">Jogar no navegador</a>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="/assets/icon.png" alt="" width="32" height="32" loading="lazy">
+      <span><strong>CHAOS PARTY RACING</strong> · Alpha · Web, Android e PC</span>
+    </div>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="#termos">Termos &amp; Condições</a>
+      <a href="mailto:juanperuzzo.dev@gmail.com">Relatar erros</a>
+      <a href="#hero-title">Voltar ao topo</a>
+    </nav>
+    <p class="footer-credit">Feito por Juan Peruzzo · © 2026–2027</p>
+  </footer>
+
+  <script is:inline src="/script.js" defer></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(pointer: fine)");
+
+      /* ---------------- Reveal de entrada ---------------- */
+      /* Configurado ANTES de marcar motion-ready, para que o failsafe do <head>
+         ainda possa recuperar caso este script quebre no meio. */
+
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+
+      function showAllReveals() {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      function revealIfInView(el) {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        return r.top < vh * 0.94 && r.bottom > 0;
+      }
+
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+        showAllReveals();
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -6% 0px", threshold: 0.04 }
+        );
+        revealEls.forEach((el) => {
+          // Revela imediatamente o que já está na viewport (evita flash/piscada).
+          if (revealIfInView(el)) {
+            el.classList.add("is-visible");
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+
+      // Marca que o sistema de motion iniciou (desarma o failsafe do <head>).
+      root.classList.add("motion-ready");
+
+      /* ---------------- Tilt 3D + glare dos cards ---------------- */
+
+      try {
+        const cards = Array.from(document.querySelectorAll(".feature-card"));
+
+        if (finePointer.matches && !reduceMotion.matches) {
+          cards.forEach((card) => {
+            let raf = 0;
+            let px = 0;
+            let py = 0;
+            let mx = 50;
+            let my = 50;
+
+            function paint() {
+              raf = 0;
+              card.style.setProperty("--rx", (-py * 7).toFixed(2) + "deg");
+              card.style.setProperty("--ry", (px * 9).toFixed(2) + "deg");
+              card.style.setProperty("--mx", mx.toFixed(1) + "%");
+              card.style.setProperty("--my", my.toFixed(1) + "%");
+            }
+
+            card.addEventListener(
+              "pointermove",
+              (event) => {
+                if (event.pointerType === "touch") return;
+                const rect = card.getBoundingClientRect();
+                px = (event.clientX - rect.left) / rect.width - 0.5;
+                py = (event.clientY - rect.top) / rect.height - 0.5;
+                mx = (px + 0.5) * 100;
+                my = (py + 0.5) * 100;
+                card.classList.add("is-tilting");
+                if (!raf) raf = requestAnimationFrame(paint);
+              },
+              { passive: true }
+            );
+
+            card.addEventListener("pointerleave", () => {
+              card.classList.remove("is-tilting");
+              if (raf) {
+                cancelAnimationFrame(raf);
+                raf = 0;
+              }
+              card.style.setProperty("--rx", "0deg");
+              card.style.setProperty("--ry", "0deg");
+              card.style.removeProperty("--mx");
+              card.style.removeProperty("--my");
+            });
+          });
+        }
+      } catch (_) {
+        /* Tilt é enfeite: falha não pode afetar o conteúdo. */
+      }
+
+      /* -------- Fundo parallax (ponteiro + reação à rolagem) -------- */
+
+      try {
+        const bg = document.querySelector("[data-bg-fx]");
+        const layers = bg
+          ? Array.from(bg.querySelectorAll("[data-parallax-depth]"))
+          : [];
+
+        if (bg && layers.length && !reduceMotion.matches) {
+          layers.forEach((layer) => {
+            const depth =
+              parseFloat(layer.getAttribute("data-parallax-depth") || "0") || 0;
+            layer.style.setProperty("--d", depth.toFixed(2));
+          });
+
+          const state = { tx: 0, ty: 0, cx: 0, cy: 0 };
+          let raf = 0;
+
+          function frame() {
+            raf = 0;
+
+            // Suavização do parallax de ponteiro.
+            state.cx += (state.tx - state.cx) * 0.12;
+            state.cy += (state.ty - state.cy) * 0.12;
+            if (Math.abs(state.tx - state.cx) < 0.002) state.cx = state.tx;
+            if (Math.abs(state.ty - state.cy) < 0.002) state.cy = state.ty;
+
+            bg.style.setProperty("--mx", state.cx.toFixed(4));
+            bg.style.setProperty("--my", state.cy.toFixed(4));
+
+            // Reação à rolagem: as camadas se deslocam conforme o scroll.
+            bg.style.setProperty("--scroll", window.scrollY + "px");
+
+            const pointerBusy =
+              Math.abs(state.tx - state.cx) > 0.002 ||
+              Math.abs(state.ty - state.cy) > 0.002;
+            if (pointerBusy) raf = requestAnimationFrame(frame);
+          }
+
+          function kick() {
+            if (!raf) raf = requestAnimationFrame(frame);
+          }
+
+          // Parallax de ponteiro só em dispositivos com ponteiro fino.
+          if (finePointer.matches) {
+            window.addEventListener(
+              "pointermove",
+              (event) => {
+                state.tx = (event.clientX / window.innerWidth - 0.5) * 2;
+                state.ty = (event.clientY / window.innerHeight - 0.5) * 2;
+                kick();
+              },
+              { passive: true }
+            );
+          }
+
+          // Scroll: atualiza posição (sutil, sem loop contínuo).
+          window.addEventListener("scroll", kick, { passive: true });
+          kick();
+        }
+      } catch (_) {
+        /* Parallax é enfeite: falha não pode afetar o conteúdo. */
+      }
+
+      // Sticky "Jogar" bar: aparece após o hero, some perto do rodapé.
+      try {
+        const sticky = document.querySelector("[data-sticky-play]");
+        const hero = document.querySelector(".hero");
+        const footer = document.querySelector(".site-footer");
+        if (sticky && hero) {
+          let stickyTick = 0;
+          const updateSticky = () => {
+            stickyTick = 0;
+            const heroRect = hero.getBoundingClientRect();
+            const footerRect = footer ? footer.getBoundingClientRect() : null;
+            const pastHero = heroRect.bottom < Math.max(120, window.innerHeight * 0.28);
+            const nearFooter = footerRect ? footerRect.top < window.innerHeight - 40 : false;
+            const show = pastHero && !nearFooter;
+            sticky.classList.toggle("is-visible", show);
+            sticky.setAttribute("aria-hidden", show ? "false" : "true");
+            sticky.toggleAttribute("inert", !show);
+            const stickyLink = sticky.querySelector("a");
+            if (stickyLink) stickyLink.tabIndex = show ? 0 : -1;
+          };
+          const onScroll = () => {
+            if (!stickyTick) stickyTick = requestAnimationFrame(updateSticky);
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener("resize", onScroll, { passive: true });
+          updateSticky();
+        }
+      } catch (_) {
+        /* Barra sticky é acessória: falha não pode afetar o conteúdo. */
+      }
+    })();
+  </script>
+  <script is:inline>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script is:inline defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
